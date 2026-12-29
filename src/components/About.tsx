@@ -98,7 +98,7 @@ export default function About() {
           <div ref={photoRef} className="reveal">
             <div className="about-v2__photo">
               <img
-                src="/images/shoko-sato.png"
+                src="/images/hero-profile-waist-up.png"
                 alt="佐藤祥子"
                 onError={(e) => {
                   const target = e.currentTarget
