@@ -4,34 +4,33 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>THE BIGLE Inc. | Developer Relations &amp; Technical Communications</title>
-    <meta name="description" content="THE BIGLEは、テクノロジー企業の発信、採用、コミュニティ形成を支援するコミュニケーションパートナーです。Developer Relations・技術広報・採用広報・コミュニティ運営を軸に企業の成長を支援します。" />
-    <meta name="keywords" content="Developer Relations, 技術広報, 採用広報, コミュニティ運営, イベント企画, 講演, THE BIGLE" />
     <meta name="author" content="THE BIGLE Inc." />
-    <link rel="canonical" href="https://thebigle.com" />
 
-    <!-- OGP -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://thebigle.com" />
-    <meta property="og:title" content="THE BIGLE Inc. | Developer Relations &amp; Technical Communications" />
-    <meta property="og:description" content="THE BIGLEは、テクノロジー企業の発信、採用、コミュニティ形成を支援するコミュニケーションパートナーです。" />
-    <meta property="og:image" content="https://thebigle.com/images/OGP.png" />
+    <!-- title / description / OGP はビルド時に src/routes.tsx の内容で置き換わる -->
+    <!--head:start-->
+    <title>THE BIGLE Inc.</title>
+    <!--head:end-->
+    <meta property="og:image" content="https://thebigle.com/images/OGP-2026.png" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content="THE BIGLE Inc." />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="THE BIGLE Inc. | Developer Relations &amp; Technical Communications" />
-    <meta name="twitter:description" content="THE BIGLEは、テクノロジー企業の発信、採用、コミュニティ形成を支援するコミュニケーションパートナーです。" />
-    <meta name="twitter:image" content="https://thebigle.com/images/OGP.png" />
+    <meta name="twitter:image" content="https://thebigle.com/images/OGP-2026.png" />
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MKSHE72DG9"></script>
+    <!-- JavaScript が無効でも本文を表示するための目印 -->
+    <script>document.documentElement.classList.add('js')</script>
+
+    <!-- Google Analytics（本番ドメインのみ計測。ローカルやプレビューの閲覧は送らない） -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-MKSHE72DG9');
+      if (/(^|\.)thebigle\.com$/.test(location.hostname)) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-MKSHE72DG9');
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-MKSHE72DG9';
+        document.head.appendChild(ga);
+      }
     </script>
 
     <!-- Fonts -->
@@ -40,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app:start--><!--app:end--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,8 +1,6 @@
-const YEAR = new Date().getFullYear()
-
-function scrollTo(href: string) {
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-}
+import { ALL_SERVICES } from '../content/services'
+import { CONTACT_EMAIL, contactHref } from '../content/contact'
+import { SOCIALS } from '../content/socials'
 
 export default function Footer() {
   return (
@@ -13,44 +11,43 @@ export default function Footer() {
             <p className="footer__logo">THE BIGLE</p>
             <p className="footer__tagline">
               技術と人をつなぎ、<br />
-              事業の前進を支える。
+              事業と組織の成長を支える。
             </p>
           </div>
 
           <nav className="footer__nav" aria-label="フッターナビゲーション">
             <div className="footer__nav-col">
               <p className="footer__nav-heading">Services</p>
-              <a href="#services" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#services') }}>Developer Relations</a>
-              <a href="#services" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#services') }}>技術広報</a>
-              <a href="#services" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#services') }}>採用広報</a>
-              <a href="#services" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#services') }}>コミュニティ運営</a>
-              <a href="#services" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#services') }}>イベント企画</a>
+              <a href="/services/" className="footer__nav-link">サービス一覧</a>
+              {ALL_SERVICES.map((s) => (
+                <a key={s.slug} href={`/services/${s.slug}/`} className="footer__nav-link">{s.nameJp}</a>
+              ))}
             </div>
             <div className="footer__nav-col">
               <p className="footer__nav-heading">Company</p>
-              <a href="#speaking" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#speaking') }}>Speaking</a>
-              <a href="#works" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#works') }}>Works</a>
-              <a href="#about" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#about') }}>About</a>
-              <a href="#contact" className="footer__nav-link" onClick={(e) => { e.preventDefault(); scrollTo('#contact') }}>Contact</a>
+              <a href="/approach/" className="footer__nav-link">支援形態・進め方</a>
+              <a href="/speaking/" className="footer__nav-link">講演・研修</a>
+              <a href="/about/" className="footer__nav-link">会社・代表プロフィール</a>
+              <a href={contactHref()} className="footer__nav-link">お問い合わせ</a>
             </div>
             <div className="footer__nav-col">
               <p className="footer__nav-heading">Connect</p>
-              <a
-                href="mailto:info@thebigle.com"
-                className="footer__nav-link"
-              >
-                @satoshoco
-              </a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="footer__nav-link">{CONTACT_EMAIL}</a>
+              {SOCIALS.map((s) => (
+                <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="footer__nav-link">
+                  {s.name}
+                </a>
+              ))}
             </div>
           </nav>
         </div>
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            © {YEAR} THE BIGLE Inc. All rights reserved.
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> THE BIGLE株式会社（THE BIGLE Inc.）
           </p>
           <div className="footer__legal">
-            <a href="#" className="footer__legal-link">プライバシーポリシー</a>
+            <a href="/privacy/" className="footer__legal-link">プライバシーポリシー</a>
           </div>
         </div>
       </div>

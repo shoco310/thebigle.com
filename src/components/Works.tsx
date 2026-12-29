@@ -1,3 +1,4 @@
+// 2026-12 リニューアルで掲載を取り下げ。どのページからも参照していない（公開ビルドに含まれない）。
 import { useScrollReveal, useScrollRevealChildren } from '../hooks/useScrollReveal'
 
 type ColorVariant = 'purple' | 'coral' | 'green' | 'amber' | 'blue' | 'ink'
