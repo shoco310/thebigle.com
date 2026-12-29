@@ -16,6 +16,11 @@ const CAREER: CareerItem[] = [
     statusLabel: '現在',
   },
   {
+    role: 'OutSystems Japan / Korea Community Manager',
+    status: 'current',
+    statusLabel: '現在兼任',
+  },
+  {
     role: 'Women Techmakers Tokyo Organizer',
     status: 'current',
     statusLabel: '現在兼任',
@@ -29,7 +34,7 @@ const CAREER: CareerItem[] = [
 
 const ROLE_TAGS = [
   'Developer Relations',
-  'コミュニティ運営',
+  'Community Manager',
   '技術広報',
   '採用広報',
   'Event Organizer',
@@ -70,7 +75,7 @@ export default function About() {
           <div ref={contentRef} className="reveal reveal-delay-2">
             <h2 className="about-v2__name">佐藤 祥子</h2>
             <p className="about-v2__role">
-              THE BIGLE株式会社 代表取締役 &nbsp;/&nbsp; Developer Relations · コミュニティ運営
+              THE BIGLE株式会社 代表取締役 &nbsp;/&nbsp; Developer Relations · Community Manager
             </p>
 
             {/* Social links */}
@@ -94,7 +99,7 @@ export default function About() {
               Developer Relations、技術広報、採用広報、コミュニティ運営を中心に、企業と開発者、地域と人材をつなぐ活動を行っています。
             </p>
             <p className="about-v2__bio">
-              Women Techmakers Tokyo Organizerとしても活動しています。
+              現在はOutSystems Japan / Korea Community Manager、Women Techmakers Tokyo Organizerとしても活動し、国内外の開発者コミュニティを牽引しています。
             </p>
 
             <div className="about-v2__divider" aria-hidden="true" />

@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState, FormEvent } from 'react'
-import { CONTACT_CATEGORIES, CONTACT_EMAIL, CONTACT_STAGES } from '../content/contact'
-
-// Formspree を使う場合: https://formspree.io でフォームを作成し、
-// 発行された 8 文字の ID（例: xabc1234）を環境変数 VITE_FORMSPREE_ID に設定してください。
-// 空のままだと mailto: フォールバックが動作します（設定不要ですぐ使えます）。
-const FORMSPREE_ID: string = import.meta.env.VITE_FORMSPREE_ID ?? ''
-
-const IS_FORMSPREE_ACTIVE = FORMSPREE_ID.length > 0
+import {
+  CONTACT_CATEGORIES,
+  CONTACT_EMAIL,
+  CONTACT_STAGES,
+  FORMSPREE_ID,
+  IS_FORMSPREE_ACTIVE,
+} from '../content/contact'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 type Fields = Record<'name' | 'company' | 'email' | 'category' | 'stage' | 'message', string>

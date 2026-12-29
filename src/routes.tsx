@@ -96,10 +96,8 @@ export const ROUTES: Route[] = [
   {
     path: '/privacy/',
     title: page('プライバシーポリシー'),
-    description: 'THE BIGLE株式会社のプライバシーポリシーです。',
+    description: 'THE BIGLE株式会社のプライバシーポリシーです。お問い合わせで取得する情報、利用目的、アクセス解析、開示等のご請求についてご案内します。',
     element: <PrivacyPage />,
-    // 確定版の本文を掲載したら noindex を外す
-    noindex: true,
   },
 ]
 

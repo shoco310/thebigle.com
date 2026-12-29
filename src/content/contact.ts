@@ -19,3 +19,10 @@ export const CONTACT_EMAIL = 'info@thebigle.com'
 
 export const contactHref = (category?: ContactCategory) =>
   category ? `/contact/?category=${category}` : '/contact/'
+
+// Formspree を使う場合: https://formspree.io でフォームを作成し、
+// 発行された 8 文字の ID（例: xabc1234）を環境変数 VITE_FORMSPREE_ID に設定してください。
+// 空のままだと mailto: フォールバックが動作します（設定不要ですぐ使えます）。
+export const FORMSPREE_ID: string = import.meta.env.VITE_FORMSPREE_ID ?? ''
+
+export const IS_FORMSPREE_ACTIVE = FORMSPREE_ID.length > 0
