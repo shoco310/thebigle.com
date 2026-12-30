@@ -1,18 +1,21 @@
 /** サイトで使うイラスト(全11点)。素材と使用場所の一覧は docs/illustrations.md */
 export type IllustrationData = { src: string; srcSet: string; width: number; height: number; alt: string }
 
-const make = (name: string, alt: string, [small, large]: [number, number], ratio: number): IllustrationData => ({
-  src: `/images/illust/${name}-${large}.webp`,
-  srcSet: `/images/illust/${name}-${small}.webp ${small}w, /images/illust/${name}-${large}.webp ${large}w`,
-  width: large,
-  height: Math.round(large / ratio),
-  alt,
-})
+const make = (name: string, alt: string, widths: number[], ratio: number): IllustrationData => {
+  const largest = widths[widths.length - 1]
+  return {
+    src: `/images/illust/${name}-${largest}.webp`,
+    srcSet: widths.map((w) => `/images/illust/${name}-${w}.webp ${w}w`).join(', '),
+    width: largest,
+    height: Math.round(largest / ratio),
+    alt,
+  }
+}
 const landscape = (name: string, alt: string) => make(name, alt, [640, 1200], 4 / 3)
 const square = (name: string, alt: string) => make(name, alt, [640, 1200], 1)
 
 export const ILLUST = {
-  hero: make('hero', '話し合う人、ノートパソコンで作る人、本を手渡す人、マイクで話す人、学ぶ人など、アイデアを形にするチーム', [1000, 2000], 3),
+  hero: make('hero', '話し合う人、ノートパソコンで作る人、本を手渡す人、マイクで話す人、学ぶ人など、アイデアを形にするチーム', [800, 1440, 2172], 3),
   vision: landscape('vision', '三人が、色とりどりの形をつなぎ合わせて一つの大きな作品を組み立てている'),
   developerMarketing: landscape('developer-marketing', '開発者が画面を見ながら、製品をノートパソコンで試している'),
   technicalBranding: landscape('technical-branding', '技術者がボードの図を説明し、その内容が載った誌面を読む人がいる'),

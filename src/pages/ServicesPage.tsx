@@ -1,130 +1,115 @@
 import { areaStyle, Breadcrumbs, ServiceName } from '../components/Areas'
 import Capabilities from '../components/Capabilities'
 import { CtaBand, Illustration, PageHero } from '../components/Parts'
-import { AREAS, SPEAKING, TRAINING, type Area } from '../content/areas'
+import { AREAS, COMBINATIONS, type Area } from '../content/areas'
 import { contactHref } from '../content/contact'
-import { EVENT_TYPES } from '../content/events'
-import { CORE_SERVICES } from '../content/services'
-import { SPEAKING_FORMATS, TRAINING_FORMATS } from '../content/speaking'
 
-function AreaHead({ area }: { area: Area }) {
+// 比較して選ぶためのページ。成果物や評価指標は各サービスの詳細ページに載せる
+function AreaSection({ area }: { area: Area }) {
   return (
-    <header className="area__head">
-      <p className="area__en" lang="en">{area.nameEn}</p>
-      <h2 className="area__title">{area.nameJp}</h2>
-      <p className="area__lead">{area.lead}</p>
-    </header>
-  )
-}
-
-/** 2つのサービスを、選ぶ目的・支援内容・成果物で見比べる */
-function CoreServices({ area }: { area: Area }) {
-  return (
-    <div className="area__services">
-      {area.services.map(({ href }) => {
-        const s = CORE_SERVICES.find((c) => href.includes(c.slug))!
-        return (
-          <article key={s.slug} className="service-row">
-            <Illustration image={s.image} className="service-row__image" sizes="(max-width: 767px) 90vw, 320px" />
-            <div>
-              <h3 className="service-row__title"><ServiceName name={s.nameJp} /></h3>
-              <p className="service-row__goal">{s.goal}</p>
-              <p className="service-row__summary">{s.summary}</p>
-              <dl className="service-row__facts">
-                <div>
-                  <dt>支援すること</dt>
-                  <dd>{s.support.join('、')}</dd>
-                </div>
-                <div>
-                  <dt>成果物の例</dt>
-                  <dd>{s.deliverables.join('、')}</dd>
-                </div>
-              </dl>
-              <a className="btn btn--secondary" href={href}>詳しく見る<span className="sr-only">（{s.nameJp}）</span></a>
-            </div>
-          </article>
-        )
-      })}
-    </div>
+    <section id={area.id} className="area" style={areaStyle(area)}>
+      <div className="container">
+        <header className="area-head">
+          <div>
+            <h2 className="area-head__title">{area.nameJp}</h2>
+            <p className="area-head__en" lang="en">{area.nameEn}</p>
+          </div>
+          <div>
+            <p className="area-head__catch">{area.catchcopy}</p>
+            <p>{area.lead}</p>
+          </div>
+        </header>
+        <div className={`area-services${area.services.length === 1 ? ' area-services--single' : ''}`}>
+          {area.services.map((s) => (
+            <article key={s.href} className="service-card">
+              <Illustration image={s.image} className="service-card__image" sizes="(max-width: 767px) 72vw, 450px" />
+              <div>
+                <h3><ServiceName name={s.name} /></h3>
+                <p className="service-card__catch">{s.catchcopy}</p>
+                <p className="service-card__summary">{s.summary}</p>
+                <ul className="service-card__support" aria-label="主な支援内容">
+                  {s.support.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <a className="more" href={s.href}>詳しく見る<span className="sr-only">（{s.name}）</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
 export default function ServicesPage() {
-  const [branding, devrel, event, learning] = AREAS
   return (
     <>
       <PageHero
-        breadcrumbs={<Breadcrumbs current="サービス" path="/services/" />}
-        title={<><span className="nowrap">目的に合わせて選べる、</span><span className="nowrap">4つの事業領域</span></>}
-        lead="企業の技術や人材の魅力を届ける広報活動から、開発者との関係づくり、イベント、人材育成まで。課題や目的に合わせて、必要なサービスをお選びいただけます。"
-      >
-        <nav className="area-nav" aria-label="事業領域">
-          {AREAS.map((a) => <a key={a.id} href={`#${a.id}`} style={areaStyle(a)}>{a.nameJp}</a>)}
-        </nav>
+          breadcrumbs={<Breadcrumbs current="サービス" path="/services/" />}
+          label={<p className="approach-label" lang="en">SERVICES</p>}
+          title={<><span className="nowrap">技術と人をつなぎ、</span><br /><span className="nowrap">事業と組織の</span><span className="nowrap">成長を支える。</span></>}
+          lead="4つの事業領域、7つのサービス。企業の課題や目指す成果に合わせて、戦略設計から実行まで支援します。"
+        >
+          <nav aria-label="事業領域">
+            <ul className="area-index">
+              {AREAS.map((area) => (
+                <li key={area.id} style={areaStyle(area)}>
+                  <a href={`#${area.id}`}>
+                    <strong>{area.nameJp}</strong>
+                    <ul>
+                      {area.services.map((s) => <li key={s.href}><ServiceName name={s.name} /></li>)}
+                    </ul>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
       </PageHero>
 
-      <div className="areas">
-        {[branding, devrel].map((area) => (
-          <section key={area.id} id={area.id} className="area" style={areaStyle(area)}>
-            <div className="container area__split">
-              <AreaHead area={area} />
-              <CoreServices area={area} />
-            </div>
-          </section>
-        ))}
+      {AREAS.map((area) => <AreaSection key={area.id} area={area} />)}
 
-        <section id={event.id} className="area" style={areaStyle(event)}>
-          <div className="container">
-            <AreaHead area={event} />
-            <article className="event-promo">
-              <div className="event-promo__body">
-                <h3 className="service-row__title"><ServiceName name={event.services[0].name} /></h3>
-                <p className="event-promo__copy">イベントを、次の価値につなげる。</p>
-                <p className="body-text">
-                  カンファレンス、ユーザー会、ハッカソンから採用イベントまで。目的の設計から企画・運営、開催後の改善まで一貫して支援します。
-                </p>
-                <dl className="service-row__facts">
-                  <div>
-                    <dt>対象イベント</dt>
-                    <dd>{EVENT_TYPES.map((t) => t.name).join('、')}</dd>
-                  </div>
-                </dl>
-                <a className="btn btn--secondary" href={event.services[0].href}>詳しく見る<span className="sr-only">（{event.services[0].name}）</span></a>
+      <section className="section">
+        <div className="container">
+          <h2 className="section-heading">課題からサービスを選ぶ</h2>
+          <dl className="cases cases--compact">
+            {AREAS.flatMap((area) => area.services).map((s) => (
+              <div key={s.href}>
+                <dt>{s.issue}</dt>
+                <dd className="cases__arrow" aria-hidden="true">→</dd>
+                <dd><a className="more" href={s.href}><span><ServiceName name={s.name} /></span></a></dd>
               </div>
-              <Illustration image={event.image} className="event-promo__image" />
-            </article>
-          </div>
-        </section>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-        <section id={learning.id} className="area" style={areaStyle(learning)}>
-          <div className="container">
-            <div className="area__intro">
-              <AreaHead area={learning} />
-              <Illustration image={learning.image} />
-            </div>
-            <div className="learning">
-              {[{ ...SPEAKING, formats: SPEAKING_FORMATS }, { ...TRAINING, formats: TRAINING_FORMATS }].map((s) => (
-                <article key={s.href}>
-                  <h3 className="service-row__title"><ServiceName name={s.name} /></h3>
-                  <p className="service-row__summary">{s.summary}</p>
-                  <ul className="doc-list">
-                    {s.formats.map((f) => <li key={f}>{f}</li>)}
-                  </ul>
-                  <a className="btn btn--secondary" href={s.href}>詳しく見る<span className="sr-only">（{s.name}）</span></a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
+      <section className="section section--paper">
+        <div className="container">
+          <h2 className="section-heading">サービスを組み合わせて支援する</h2>
+          <p className="section-intro">
+            目的に応じて、4つの事業領域を横断して支援できます。以下は支援の例で、実際の顧客事例や成果ではありません。
+          </p>
+          <ul className="combo">
+            {COMBINATIONS.map((c) => (
+              <li key={c.goal}>
+                <h3>{c.goal}</h3>
+                <ul className="combo__parts">
+                  {c.parts.map(({ area, service }) => (
+                    <li key={service.href} style={areaStyle(area)}><a href={service.href}>{service.name}</a></li>
+                  ))}
+                </ul>
+                <p>{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container split">
           <div>
             <h2 className="section-heading">すべての事業領域に<br />共通する支援</h2>
-            <p className="body-text">
-              計画から実行、改善、社内への引き継ぎまで担当します。イベントプロデュースとほかのサービスを組み合わせた支援もご相談いただけます。
-            </p>
+            <p className="body-text">計画から実行、改善、社内への引き継ぎまで、どのサービスでも必要に応じて組み合わせます。</p>
+            <a className="btn btn--secondary" href="/approach/">支援の進め方を見る</a>
           </div>
           <Capabilities />
         </div>

@@ -4,6 +4,7 @@ import { CtaBand, EngagementLinks, Illustration } from '../components/Parts'
 import { VISION_LEAD } from '../content/brand'
 import { ILLUST } from '../content/illustrations'
 import { AREAS, CAPABILITIES } from '../content/areas'
+import { STAGES } from '../content/approach'
 import { contactHref } from '../content/contact'
 
 // サービスの比較や成果物は /services/ に集約し、トップでは事業領域とサービス名だけを載せる
@@ -15,23 +16,7 @@ const ISSUES = [
   '広報・イベントを続けているが、成果を判断する基準が明確でない。',
 ]
 
-const VALUES = [
-  {
-    title: '目的と対象者を整理し、戦略を設計する',
-    text: '誰に、何を、なぜ届けるのかを最初に決めます。今ある施策も見直し、優先順位をつけます。',
-    image: ILLUST.strategy,
-  },
-  {
-    title: '技術・事業・人事をつなぎ、実行を進める',
-    text: '部門ごとの事情や言葉の違いを整理しながら、企画、制作、当日の運営まで関係者と一緒に進めます。',
-    image: ILLUST.execution,
-  },
-  {
-    title: '効果を確かめ、社内で続けられる形にする',
-    text: '目的に合った指標を決めて振り返ります。手順や判断の理由も残し、社内の担当者へ引き継ぎます。',
-    image: ILLUST.measurement,
-  },
-]
+const STAGE_IMAGES = [ILLUST.strategy, ILLUST.execution, ILLUST.measurement]
 
 export default function Home() {
   return (
@@ -101,14 +86,15 @@ export default function Home() {
               考える人と動く人が分かれると、施策は途中で止まりがちです。計画づくりから現場での実行、社内への引き継ぎまで、続けて担当します。
             </p>
           </div>
-          {VALUES.map((v, i) => (
+          {STAGES.map((v, i) => (
             <article key={v.title} className="value">
               <div>
                 <p className="value__num" aria-hidden="true">0{i + 1}</p>
                 <h3 className="value__title">{v.title}</h3>
                 <p className="value__text">{v.text}</p>
+                <p className="value__steps">工程：{v.steps.map((step) => step.title).join('、')}</p>
               </div>
-              <Illustration image={v.image} className="value__image" />
+              <Illustration image={STAGE_IMAGES[i]} className="value__image" />
             </article>
           ))}
           <div className="split engagement-block">

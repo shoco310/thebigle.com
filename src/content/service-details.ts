@@ -1,3 +1,4 @@
+import type { EngagementId } from './approach'
 import type { CoreServiceSlug } from './services'
 
 type NamedText = { name: string; text: string }
@@ -19,7 +20,8 @@ export type ServiceDetailContent = {
   deliverables: string[]
   metrics: NamedText[]
   metricsNotes: string[]
-  engagements: NamedText[]
+  /** 5つの支援形態(content/approach.ts)ごとの、このサービスでの関わり方 */
+  engagements: Record<EngagementId, string>
   faq: { q: string; a: string }[]
   closing: { heading: string; text: string }
 }
@@ -105,11 +107,13 @@ export const SERVICE_DETAILS: Record<CoreServiceSlug, ServiceDetailContent> = {
     metricsNotes: [
       '技術ブランドや採用への貢献は、PVのような1つの数字だけでは評価せず、複数の指標を組み合わせて確認します。',
     ],
-    engagements: [
-      { name: '戦略・立ち上げ支援', text: '技術広報の方針、運用フロー、優先施策を整理します。' },
-      { name: '継続伴走・アドバイザリー', text: '編集会議、個別企画、実行・分析・改善を支援します。' },
-      { name: '個別プロジェクト', text: '技術ブログ、インタビュー連載、登壇・協賛方針など特定の施策を支援します。' },
-    ],
+    engagements: {
+      'strategy-review': '技術ブランドの方針、対象読者、優先施策を整理します。',
+      'advisory': '編集会議や、記事・登壇の企画にレビューと助言を行います。',
+      'launch-enablement': '執筆・レビュー・公開の運用フローと体制を整えます。',
+      'embedded-partnership': '記事や登壇の企画、実行、分析・改善を継続して支援します。',
+      'project-support': '技術ブログ、インタビュー連載、登壇・協賛方針など特定の施策を支援します。',
+    },
     faq: [
       { q: '技術広報を初めて立ち上げる企業でも相談できますか？', a: 'はい。技術広報が必要な理由、対象者、発信テーマ、社内体制から整理します。' },
       { q: '既存のテックブログの改善だけを依頼できますか？', a: 'はい。現状のコンテンツと運用を確認し、テーマ選定や執筆・編集体制、評価の改善を検討します。' },
@@ -212,11 +216,13 @@ export const SERVICE_DETAILS: Record<CoreServiceSlug, ServiceDetailContent> = {
       '応募数や採用人数を保証するものではありません。採用成果は1つの施策だけで判断せず、複数の指標を組み合わせて確認します。',
       '採用管理データを利用する場合は、権限とプライバシーに配慮し、必要な範囲で集計します。',
     ],
-    engagements: [
-      { name: '採用広報の戦略設計', text: '職種・対象者・メッセージ・施策を整理します。' },
-      { name: '継続伴走・アドバイザリー', text: '採用広報活動の企画・進行・改善を支援します。' },
-      { name: '個別プロジェクト', text: '採用記事、動画、広告、採用イベントなどの企画・制作進行を支援します。' },
-    ],
+    engagements: {
+      'strategy-review': '職種・対象者・メッセージ・施策を整理します。',
+      'advisory': '採用広報の企画やコンテンツにレビューと助言を行います。',
+      'launch-enablement': '採用チーム、現場、広報が連携する体制と運用フローを整えます。',
+      'embedded-partnership': '採用広報活動の企画・進行・改善を継続して支援します。',
+      'project-support': '採用記事、動画、広告、採用イベントなどの企画・制作進行を支援します。',
+    },
     faq: [
       { q: '特定職種に絞って採用広報を依頼できますか？', a: 'はい。対象職種の仕事内容や採用課題を確認し、必要なコンテンツや接点を整理します。' },
       { q: '既存の採用サイトやnoteを活用できますか？', a: 'はい。既存資産を棚卸しし、不足している情報と効果的な活用方法を検討します。' },
@@ -308,11 +314,13 @@ export const SERVICE_DETAILS: Record<CoreServiceSlug, ServiceDetailContent> = {
     metricsNotes: [
       '計測できる範囲と指標の定義は、製品によって異なります。登録・利用データを用いる場合は、権限、プライバシー、計測の可否を確認します。',
     ],
-    engagements: [
-      { name: '戦略・立ち上げ支援', text: '開発者像、ジャーニー、施策、KPIを設計します。' },
-      { name: '継続伴走・アドバイザリー', text: '技術コンテンツ・イベントの企画・実行支援と改善を行います。' },
-      { name: '個別プロジェクト', text: '製品の学習企画、ハンズオン、開発者向け接点づくりを支援します。' },
-    ],
+    engagements: {
+      'strategy-review': '開発者像、ジャーニー、施策、KPIを設計します。',
+      'advisory': '技術コンテンツやイベントの企画にレビューと助言を行います。',
+      'launch-enablement': '部門間の役割と、フィードバックを共有する流れを整えます。',
+      'embedded-partnership': '技術コンテンツ・イベントの企画、実行支援、改善を継続して行います。',
+      'project-support': '製品の学習企画、ハンズオン、開発者向け接点づくりを支援します。',
+    },
     faq: [
       { q: '開発者向けマーケティングを初めて始める企業でも相談できますか？', a: 'はい。製品とターゲット、現状の接点を確認し、優先すべき施策を整理します。' },
       { q: '既存イベントを製品利用につなげる改善だけ依頼できますか？', a: 'はい。参加者の目的、コンテンツ、参加後のアクションを確認し、改善方法を検討します。' },
@@ -412,11 +420,13 @@ export const SERVICE_DETAILS: Record<CoreServiceSlug, ServiceDetailContent> = {
       'メンバー数だけを目標にせず、参加者への価値とコミュニティの目的に応じて評価します。',
       '売上や継続率との関係は、データと測定条件を合意したうえで確認します。',
     ],
-    engagements: [
-      { name: '戦略・立ち上げ支援', text: '目的、運営モデル、初期企画を設計します。' },
-      { name: '継続伴走・アドバイザリー', text: '年間計画、運営支援、リーダー育成、振り返りを支援します。' },
-      { name: '個別プロジェクト', text: 'ユーザー会、活動改善、アンバサダー・アドボカシープログラムの企画を支援します。' },
-    ],
+    engagements: {
+      'strategy-review': '目的、参加者への価値、運営モデルを設計します。',
+      'advisory': '活動計画や運営の進め方にレビューと助言を行います。',
+      'launch-enablement': '初期メンバーとの接点、初期企画、運営体制をつくります。',
+      'embedded-partnership': '年間計画、運営、リーダー育成、振り返りを継続して支援します。',
+      'project-support': 'ユーザー会、活動改善、アンバサダー・アドボカシープログラムの企画を支援します。',
+    },
     faq: [
       { q: 'コミュニティをゼロから立ち上げられますか？', a: 'はい。対象者、参加者に提供する価値、初期活動、運営体制から整理します。' },
       { q: '既存コミュニティの改善だけでも相談できますか？', a: 'はい。活動状況や参加者の声、運営体制を確認し、改善点を検討します。' },

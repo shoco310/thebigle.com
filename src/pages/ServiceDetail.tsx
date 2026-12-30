@@ -1,6 +1,6 @@
 import { areaStyle, AreaTag, Breadcrumbs, RelatedServices, ServiceName } from '../components/Areas'
 import { areaOf } from '../content/areas'
-import { CtaBand, Faq, PageHero } from '../components/Parts'
+import { CtaBand, EngagementTable, Faq, PageHero } from '../components/Parts'
 import type { Service } from '../content/services'
 import { SERVICE_DETAILS, type ServiceDetailContent } from '../content/service-details'
 import { UNDECIDED_FAQ } from '../content/approach'
@@ -34,9 +34,9 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
         title={<ServiceName name={s.nameJp} />}
         image={s.image}
       >
-        <p className="event-hero__en" lang="en">{s.nameEn}</p>
-        <p className="event-hero__message phrase">{d.message}</p>
-        <div className="speaking-hero__text">
+        <p className="page-hero__en" lang="en">{s.nameEn}</p>
+        <p className="page-hero__message">{d.message}</p>
+        <div className="page-hero__texts">
           {d.intro.map((p) => <p key={p}>{p}</p>)}
         </div>
         <a className="btn btn--primary" href={contactHref(s.slug)}>{s.cta}</a>
@@ -143,20 +143,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <h2 className="section-heading">支援形態</h2>
-          <div className="event-engagements">
-            {d.engagements.map((e) => (
-              <div key={e.name}>
-                <h3>{e.name}</h3>
-                <p>{e.text}</p>
-              </div>
-            ))}
-          </div>
-          <a className="more" href="/approach/">支援の進め方を見る</a>
-        </div>
-      </section>
+      <EngagementTable texts={d.engagements} />
 
       <section className="section section--paper">
         <div className="container split">

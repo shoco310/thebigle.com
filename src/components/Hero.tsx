@@ -21,7 +21,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <Illustration image={ILLUST.hero} className="hero__image" sizes="(max-width: 1440px) 100vw, 1400px" eager />
+      <Illustration image={ILLUST.hero} className="hero__image" sizes="(max-width: 1535px) 94vw, 1440px" eager />
     </section>
   )
 }

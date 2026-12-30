@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { areaStyle, Breadcrumbs } from '../components/Areas'
 import { CtaBand, Faq, PageHero } from '../components/Parts'
 import {
-  APPROACH_FAQ, ENGAGEMENTS, PRICING_EXTRA, PRICING_NOTE, PROCESS, START_STEPS, STYLES,
+  APPROACH_FAQ, ENGAGEMENTS, PRICING_EXTRA, PRICING_NOTE, STAGES, START_STEPS, STYLES,
 } from '../content/approach'
 import { AREAS } from '../content/areas'
 import { contactHref } from '../content/contact'
@@ -83,19 +83,29 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section id="process" className="section section--paper">
         <div className="container">
           <h2 className="section-heading">支援開始後のプロセス</h2>
-          <ol className="event-process service-steps">
-            {PROCESS.map((step, i) => (
-              <li key={step.title}>
-                <span className="event-process__num" aria-hidden="true">0{i + 1}</span>
-                <h3>{step.title}<span className="service-steps__aim">{step.aim}</span></h3>
-                <ul>
-                  {step.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </li>
-            ))}
+          <ol className="event-phases">
+            {STAGES.map((stage, p) => {
+              const offset = STAGES.slice(0, p).reduce((sum, prev) => sum + prev.steps.length, 0)
+              return (
+                <li key={stage.title}>
+                  <h3 className="event-phases__name event-phases__name--long">{stage.title}</h3>
+                  <ol className="event-process" start={offset + 1}>
+                    {stage.steps.map((step, i) => (
+                      <li key={step.title}>
+                        <span className="event-process__num" aria-hidden="true">0{offset + i + 1}</span>
+                        <h4>{step.title}<span className="service-steps__aim">{step.aim}</span></h4>
+                        <ul>
+                          {step.items.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+              )
+            })}
           </ol>
           <p className="note">ご契約の支援範囲によって、対象となる工程は異なります。</p>
         </div>

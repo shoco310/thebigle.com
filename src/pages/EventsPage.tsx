@@ -1,7 +1,7 @@
-import { areaStyle, AreaTag, Breadcrumbs, RelatedServices } from '../components/Areas'
+import { areaStyle, AreaTag, Breadcrumbs, RelatedServices, ServiceName } from '../components/Areas'
 import { areaOf } from '../content/areas'
 import { EVENT_SERVICE } from '../content/services'
-import { CtaBand, Faq, Illustration } from '../components/Parts'
+import { CtaBand, EngagementTable, Faq, PageHero } from '../components/Parts'
 import { contactHref } from '../content/contact'
 import { ILLUST } from '../content/illustrations'
 import {
@@ -15,27 +15,24 @@ export default function EventsPage() {
   const area = areaOf(PATH)!
   return (
     <div style={areaStyle(area)}>
-      <section className="page-hero">
-        <div className="container"><Breadcrumbs current={EVENT_SERVICE.nameJp} path={PATH} /></div>
-        <div className="container event-hero">
-          <div>
-            <AreaTag area={area} />
-            <h1 className="event-hero__title"><span className="nowrap">カンファレンス・</span><span className="nowrap">イベント企画運営</span></h1>
-            <p className="event-hero__en" lang="en">{EVENT_SERVICE.nameEn}</p>
-            <p className="event-hero__message">
-              <span className="nowrap">開催することが</span><span className="nowrap">ゴールではない。</span><br />
-              <span className="nowrap">その先の変化まで、</span><span className="nowrap">デザインする。</span>
-            </p>
-          </div>
-          <Illustration image={ILLUST.event} className="event-hero__image" eager />
-          <div className="event-hero__text">
-            <p>イベントは、企業の技術やプロダクトの価値を届け、人と人をつなぎ、新しい関係を生み出す機会です。</p>
-            <p>THE BIGLEでは、イベントの目的や対象者の整理から、コンセプト設計、プログラム企画、集客、運営、開催後の分析までを支援します。</p>
-            <p>一度きりの開催で終わらせるのではなく、事業や組織の成長につながる体験と仕組みをつくります。</p>
-            <a className="btn btn--primary" href={contactHref('events')}>{CTA}</a>
-          </div>
+      <PageHero
+        breadcrumbs={<Breadcrumbs current={EVENT_SERVICE.nameJp} path={PATH} />}
+        label={<AreaTag area={area} />}
+        title={<ServiceName name={EVENT_SERVICE.nameJp} />}
+        image={ILLUST.event}
+      >
+        <p className="page-hero__en" lang="en">{EVENT_SERVICE.nameEn}</p>
+        <p className="page-hero__message">
+          <span className="nowrap">開催することが</span><span className="nowrap">ゴールではない。</span><br />
+          <span className="nowrap">その先の変化まで、</span><span className="nowrap">デザインする。</span>
+        </p>
+        <div className="page-hero__texts">
+          <p>イベントは、企業の技術やプロダクトの価値を届け、人と人をつなぎ、新しい関係を生み出す機会です。</p>
+          <p>THE BIGLEでは、イベントの目的や対象者の整理から、コンセプト設計、プログラム企画、集客、運営、開催後の分析までを支援します。</p>
+          <p>一度きりの開催で終わらせるのではなく、事業や組織の成長につながる体験と仕組みをつくります。</p>
         </div>
-      </section>
+        <a className="btn btn--primary" href={contactHref('events')}>{CTA}</a>
+      </PageHero>
 
       <section className="section section--paper">
         <div className="container split">
@@ -129,20 +126,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <h2 className="section-heading">支援形態</h2>
-          <div className="event-engagements">
-            {EVENT_ENGAGEMENTS.map((e) => (
-              <div key={e.name}>
-                <h3>{e.name}</h3>
-                <p>{e.text}</p>
-              </div>
-            ))}
-          </div>
-          <a className="more" href="/approach/">支援の進め方を見る</a>
-        </div>
-      </section>
+      <EngagementTable texts={EVENT_ENGAGEMENTS} />
 
       <section className="section section--paper section--rule">
         <div className="container split">

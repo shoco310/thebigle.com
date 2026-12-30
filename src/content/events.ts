@@ -1,3 +1,5 @@
+import type { EngagementId } from './approach'
+
 export const EVENT_ISSUES = [
   'イベントを開催したいが、何から始めればよいかわからない。',
   '技術やプロダクトの魅力が伝わるイベントを企画したい。',
@@ -66,11 +68,13 @@ export const EVENT_METRICS = [
   '次回開催に向けた改善点',
 ]
 
-export const EVENT_ENGAGEMENTS = [
-  { name: '個別イベント支援', text: '特定のイベントについて、企画から運営、振り返りまで、必要な範囲で支援します。' },
-  { name: '継続的なイベント支援', text: '年間を通じたイベント計画や、複数のイベントを組み合わせたコミュニティ・マーケティング活動の構築を支援します。' },
-  { name: 'アドバイザリー', text: '社内の運営チームに対して、企画内容のレビューや進め方の助言、ノウハウの提供を行います。' },
-]
+export const EVENT_ENGAGEMENTS: Record<EngagementId, string> = {
+  'strategy-review': '開催目的、対象者、KPI、年間のイベント計画を整理します。',
+  'advisory': '社内の運営チームに対して、企画内容のレビューや進め方の助言、ノウハウの提供を行います。',
+  'launch-enablement': '社内でイベントを運営する体制と、運営マニュアルなどの仕組みを整えます。',
+  'embedded-partnership': '年間を通じたイベント計画や、複数のイベントを組み合わせたコミュニティ・マーケティング活動の構築を支援します。',
+  'project-support': '特定のイベントについて、企画から運営、振り返りまで、必要な範囲で支援します。',
+}
 
 export const EVENT_FAQ = [
   { q: '企画段階から相談できますか？', a: 'はい。開催目的や対象者、規模、予算が決まっていない段階からご相談いただけます。' },

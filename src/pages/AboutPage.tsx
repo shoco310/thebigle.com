@@ -24,7 +24,7 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="value-text">
-              THE BIGLE株式会社は、技術広報、採用広報、開発者マーケティング、コミュニティマーケティングを通じて、企業と人のより良い関係づくりを支援します。戦略・企画・実行・改善を一つの流れとして捉え、目的に合った活動を継続できる形に整えます。
+              THE BIGLE株式会社は、技術・採用広報、開発者・コミュニティ支援、イベントプロデュース、講演・人材育成を通じて、企業と人のより良い関係づくりを支援します。戦略・企画・実行・改善を一つの流れとして捉え、目的に合った活動を継続できる形に整えます。
             </p>
             <div className="link-row"><a className="btn btn--secondary" href="/services/">サービスを見る</a></div>
           </div>

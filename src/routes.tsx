@@ -28,7 +28,7 @@ export type Route = {
 }
 
 const COMPANY_DESCRIPTION =
-  'THE BIGLEは、技術広報・採用広報・開発者マーケティング・コミュニティマーケティングを通じて、技術と人をつなぎ、事業と組織の成長を支援します。'
+  'THE BIGLEは、技術・採用広報、開発者・コミュニティ支援、イベントプロデュース、講演・人材育成を通じて、技術と人をつなぎ、事業と組織の成長を支援します。'
 
 const ORGANIZATION = {
   '@type': 'Organization',

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { MESSAGE_EN } from '../content/brand'
 import type { IllustrationData } from '../content/illustrations'
-import { ENGAGEMENTS } from '../content/approach'
+import { ENGAGEMENTS, type EngagementId } from '../content/approach'
 
 export function Illustration({ image, className, sizes = '(max-width: 767px) 90vw, 580px', eager = false, decorative = false }: {
   image: IllustrationData
@@ -13,7 +13,7 @@ export function Illustration({ image, className, sizes = '(max-width: 767px) 90v
   decorative?: boolean
 }) {
   const { alt, ...attrs } = image
-  return <img {...attrs} sizes={sizes} alt={decorative ? '' : alt} className={className} loading={eager ? undefined : 'lazy'} />
+  return <img {...attrs} sizes={sizes} alt={decorative ? '' : alt} className={className} {...(eager ? { fetchpriority: 'high' } : { loading: 'lazy' as const })} />
 }
 
 /** 英語のブランドメッセージ。ピリオドだけイラストと同じ色にする */
@@ -40,7 +40,7 @@ export function PageHero({ breadcrumbs, label, title, lead, image, children }: {
           {lead && <p className="page-hero__lead">{lead}</p>}
           {children}
         </div>
-        {image && <Illustration image={image} className="page-hero__image" eager />}
+        {image && <Illustration image={image} className={`page-hero__image${image.width === image.height ? ' page-hero__image--square' : ''}`} eager />}
       </div>
     </section>
   )
@@ -78,6 +78,29 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         </div>
       ))}
     </dl>
+  )
+}
+
+/** 5つの支援形態を、同じ名称と順序で並べる */
+export function EngagementTable({ texts }: { texts: Record<EngagementId, string> }) {
+  return (
+    <section className="section">
+      <div className="container split">
+        <div>
+          <h2 className="section-heading">5つの支援形態</h2>
+          <p className="body-text">課題の段階や社内の体制に合わせて、関わり方を選べます。</p>
+          <a className="btn btn--secondary" href="/approach/">支援の進め方を見る</a>
+        </div>
+        <dl className="engagement-table">
+          {ENGAGEMENTS.map((e) => (
+            <div key={e.id}>
+              <dt><a href={`/approach/#${e.id}`}>{e.nameJp}</a></dt>
+              <dd>{texts[e.id]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   )
 }
 

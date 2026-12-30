@@ -40,10 +40,10 @@ export default function SpeakingPage() {
         title={<><span className="nowrap">講演・研修・</span><span className="nowrap">ワークショップ</span></>}
         image={ILLUST.speaking}
       >
-        <p className="event-hero__message">
+        <p className="page-hero__message">
           <span className="nowrap">知ることから、</span><span className="nowrap">変わることへ。</span>
         </p>
-        <div className="speaking-hero__text">
+        <div className="page-hero__texts">
           <p>テクノロジーと人をつなぐ実践的な知見を、学びと対話を通じて届けます。</p>
           <p>エンジニア、技術広報、コミュニティ運営、経営など、さまざまな立場で培った経験を活かし、企業や教育機関、コミュニティの目的に合わせた学びの場を提供します。</p>
         </div>
@@ -165,6 +165,7 @@ export default function SpeakingPage() {
           <p className="note">
             テーマ、目的、対象者、開催日時、形式、想定時間、予算、録画・二次利用の有無を、決まっている範囲でお知らせください。
           </p>
+          <a className="more" href="/approach/">支援の進め方を見る</a>
         </div>
       </section>
 

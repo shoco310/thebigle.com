@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__inner">
           <div className="footer__brand">
-            <p className="footer__logo">THE BIGLE</p>
+            <p className="footer__logo"><a href="/">THE BIGLE</a></p>
             <p className="footer__tagline">
               {MESSAGE_JP}
             </p>
@@ -37,7 +37,7 @@ export default function Footer() {
             <div className="footer__nav-col">
               <p className="footer__nav-heading">会社情報</p>
               <a href="/approach/" className="footer__nav-link">支援の進め方</a>
-              <a href="/about/" className="footer__nav-link">企業理念・代表プロフィール</a>
+              <a href="/about/" className="footer__nav-link">会社について</a>
               <a href={contactHref()} className="footer__nav-link">お問い合わせ</a>
             </div>
             <div className="footer__nav-col">
