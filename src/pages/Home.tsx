@@ -77,8 +77,8 @@ export default function Home() {
                 <a href={`/services/${s.slug}/`}>
                   <span className="service-links__body">
                     <strong>
-                      {/* 「マーケティング」の途中で改行させない */}
-                      {s.nameJp.split(/(マーケティング)/).map((t) => t === 'マーケティング' ? <span key={t} className="nowrap">{t}</span> : t)}
+                      {/* 長いカタカナ語の途中で改行させない */}
+                      {s.nameJp.split(/(マーケティング|ブランディング)/).map((t) => /ング$/.test(t) ? <span key={t} className="nowrap">{t}</span> : t)}
                     </strong>
                     <span>{s.summary}</span>
                   </span>
