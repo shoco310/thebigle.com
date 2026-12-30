@@ -1,34 +1,12 @@
 import { SOCIALS } from '../content/socials'
 
-type CareerStatus = 'current' | 'past'
-
-type CareerItem = {
-  role: string
-  status: CareerStatus
-  statusLabel: string
-}
-
-const CAREER: CareerItem[] = [
-  {
-    role: 'THE BIGLE株式会社 代表取締役',
-    status: 'current',
-    statusLabel: '現在',
-  },
-  {
-    role: 'OutSystems Japan / Korea Community Manager',
-    status: 'current',
-    statusLabel: '現在兼任',
-  },
-  {
-    role: 'Women Techmakers Tokyo Organizer',
-    status: 'current',
-    statusLabel: '現在兼任',
-  },
-  {
-    role: 'LINEヤフー株式会社 技術広報',
-    status: 'past',
-    statusLabel: '前職',
-  },
+const CAREER = [
+  { period: '2015年2月〜2019年2月', role: 'フロントエンドエンジニア' },
+  { period: '2019年', role: 'マーケティングマネージャー' },
+  { period: '2019年9月〜2024年1月', role: 'LINE・LINEヤフー Developer Relations' },
+  { period: '2024年3月', role: 'THE BIGLE株式会社設立、代表取締役就任' },
+  { period: '2025年3月', role: '株式会社セレス 社外取締役就任' },
+  { period: '現在の活動', role: 'OutSystems Japan / Korea Community Manager、Women Techmakers Tokyo Organizer' },
 ]
 
 const ROLE_TAGS = [
@@ -61,7 +39,7 @@ export default function About() {
 
           {/* Content column */}
           <div>
-            <h2 className="about-v2__name">佐藤 祥子</h2>
+            <h2 className="about-v2__name">佐藤 祥子<span className="about-v2__name-en" lang="en">Shoko Sato</span></h2>
             <p className="about-v2__role">
               THE BIGLE株式会社 代表取締役 &nbsp;/&nbsp; Developer Relations · Community Manager
             </p>
@@ -83,32 +61,30 @@ export default function About() {
             </div>
 
             <p className="about-v2__bio">
-              フロントエンドエンジニアとしてキャリアをスタート。その後、LINE（現LINEヤフー）にてDeveloper Relationsに従事し、技術広報、開発者コミュニティの運営、技術イベントの企画・推進などを経験しました。
+              フロントエンドエンジニアとして4年間、Webアプリケーションの開発やUI/UX設計に従事。その後、マーケティングマネージャーを経て、2019年よりLINE（現LINEヤフー）にてDeveloper Relationsを担当。技術ブランディング、技術広報、開発者向けマーケティング、技術イベントの企画・運営などに携わる。
             </p>
             <p className="about-v2__bio">
-              エンジニアとしての開発現場での経験と、技術・マーケティング・コミュニティを横断する知見を活かし、2024年3月にTHE BIGLE株式会社を設立。テクノロジーと人をつなぎ、企業の事業成長と組織の成長を支援しています。
+              Google Developer Groups Tokyoのオーガナイザー、Women Techmakersアンバサダーとしても活動。テクノロジーを通じた学びや交流、挑戦の機会づくりに取り組む。
             </p>
             <p className="about-v2__bio">
-              開発者マーケティング、技術広報、採用広報、コミュニティ運営を中心に、企業と開発者、地域と人材をつなぐ活動を行っています。OutSystems Japan / Korea Community Manager、Women Techmakers Tokyo Organizerとしても活動し、国内外の開発者コミュニティを牽引しています。
+              2024年3月、THE BIGLE株式会社を設立。エンジニアリングとマーケティングの双方の経験を活かし、企業の技術広報、採用広報、開発者マーケティング、コミュニティ形成、イベントプロデュースなどを支援している。2025年3月、株式会社セレス社外取締役に就任。
             </p>
 
             <h3 className="about-v2__career-heading">主な経歴</h3>
 
-            <ul className="about-v2__career" aria-label="主な経歴">
+            <dl className="about-v2__career">
               {CAREER.map((item) => (
-                <li
-                  key={item.role}
-                  className="about-v2__career-item"
-                >
-                  <span className="about-v2__career-role">{item.role}</span>
-                  <span
-                    className={`about-v2__career-status${item.status === 'past' ? ' about-v2__career-status--past' : ''}`}
-                  >
-                    {item.statusLabel}
-                  </span>
-                </li>
+                <div key={item.period} className="about-v2__career-item">
+                  <dt>{item.period}</dt>
+                  <dd>{item.role}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
+
+            <p className="about-v2__records">
+              <a className="more" href="/speaking/#records">登壇・講演の実績を見る</a>
+              <a className="more" href="/services/events/#records">カンファレンス企画運営の実績を見る</a>
+            </p>
 
             <ul className="chips about-v2__roles-tags" aria-label="専門領域">
               {ROLE_TAGS.map((tag) => <li key={tag}>{tag}</li>)}

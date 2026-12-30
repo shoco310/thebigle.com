@@ -370,6 +370,24 @@ main:focus, .form-success:focus { outline: none; }
 
 .engagement-block { margin-top: clamp(48px, 7vw, 92px); padding: clamp(28px, 5vw, 64px); border-radius: calc(var(--radius) * 1.4); background: var(--c-white); }
 
+/* 代表者の実績。短くまとめるため、文字と余白を小さめにした一覧 */
+.records { padding-block: clamp(32px, 4vw, 52px); background: var(--c-soft); }
+.records--paper { background: var(--c-white); }
+.records__heading { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); }
+.records__intro { max-width: 60em; margin-top: 8px; font-size: 0.9375rem; line-height: 1.7; }
+.records__talks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 48px); }
+.records__talks, .records__events { margin-top: 16px; border-top: 1px solid var(--c-ink); }
+.records li { padding: 11px 0; border-bottom: 1px solid #D4D4D4; line-height: 1.6; }
+.records__title { font-size: 0.9375rem; font-weight: 700; line-height: 1.6; }
+.records__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; font-size: 0.8125rem; color: var(--c-muted); }
+.records__links { display: inline-flex; flex-wrap: wrap; gap: 0 14px; font-size: 0.8125rem; }
+.records__links a { padding-block: 2px; }
+.records__events li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3fr); gap: 2px 24px; align-items: baseline; }
+.records__role { font-size: 0.875rem; }
+.records__more summary { width: fit-content; padding-block: 12px; font-size: 0.9375rem; font-weight: 700; cursor: pointer; }
+.records__more .records__talks { margin-top: 0; }
+.talk__record { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; margin-top: 14px; font-size: 0.875rem; }
+
 /* 12. 進め方(5段階) */
 
 /* 13. サービス一覧 */
@@ -507,9 +525,10 @@ main:focus, .form-success:focus { outline: none; }
 .about-v2__bio + .about-v2__bio { margin-top: 12px; }
 .about-v2__career-heading { margin-top: 32px; font-size: 1.125rem; }
 .about-v2__career { margin-top: 10px; border-top: 1px solid var(--c-border); }
-.about-v2__career-item { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--c-border); }
-.about-v2__career-status { flex-shrink: 0; font-size: var(--fs-small); font-weight: 700; color: var(--c-ink); }
-.about-v2__career-status--past { color: var(--c-muted); }
+.about-v2__name-en { margin-left: 14px; font-family: var(--font-brand); font-size: 1rem; font-weight: 500; color: var(--c-muted); }
+.about-v2__career-item { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 0 16px; padding: 10px 0; border-bottom: 1px solid var(--c-border); font-size: 0.9375rem; line-height: 1.6; }
+.about-v2__career-item dt { color: var(--c-muted); }
+.about-v2__records { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; font-size: 0.9375rem; }
 .about-v2__roles-tags { margin-top: 24px; }
 
 /* 大切にすること:大きな英単語に、イラストと同じ有機的な形を重ねる */
@@ -785,6 +804,7 @@ main:focus, .form-success:focus { outline: none; }
   .journey--loop + .journey-note { margin-top: 56px; }
   .cases > div { grid-template-columns: 28px minmax(0, 1fr); }
   .cases dt { grid-column: 1 / -1; }
+  .records__talks, .records__events li, .about-v2__career-item { grid-template-columns: minmax(0, 1fr); }
   .outcomes, .area-head, .area-services, .area-services--single .service-card, .combo { grid-template-columns: minmax(0, 1fr); }
   .area-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-card__image, .area-services--single .service-card__image { width: 80%; }

@@ -1,8 +1,10 @@
 import { areaStyle, AreaTag, Breadcrumbs, RelatedServices, ServiceName } from '../components/Areas'
 import { CtaBand, Faq, PageHero } from '../components/Parts'
+import { RecordLinks, TalkRecords } from '../components/Records'
 import { areaOf, SPEAKING, TRAINING } from '../content/areas'
 import { contactHref } from '../content/contact'
 import { ILLUST } from '../content/illustrations'
+import { WORKSHOP_RECORD } from '../content/records'
 import {
   SPEAKING_FAQ, SPEAKING_FORMATS, SPEAKING_ISSUES, SPEAKING_STEPS, SPEAKING_TOPICS, TRAINING_FORMATS, WORKSHOP_PROGRAMS,
 } from '../content/speaking'
@@ -75,6 +77,12 @@ export default function SpeakingPage() {
                 <ul className="talk__formats">
                   {s.formats.map((f) => <li key={f}>{f}</li>)}
                 </ul>
+                {s.id === 'workshops' && (
+                  <p className="talk__record">
+                    代表者の実績：{WORKSHOP_RECORD.title}
+                    <RecordLinks links={WORKSHOP_RECORD.links} name={WORKSHOP_RECORD.title} />
+                  </p>
+                )}
               </div>
             </article>
           ))}
@@ -151,7 +159,9 @@ export default function SpeakingPage() {
         </div>
       </section>
 
-      <section className="section">
+      <TalkRecords />
+
+      <section className="section section--paper">
         <div className="container">
           <h2 className="section-heading">ご依頼から実施まで</h2>
           <ol className="steps">
@@ -169,7 +179,7 @@ export default function SpeakingPage() {
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section className="section">
         <div className="container split">
           <h2 className="section-heading">よくあるご質問</h2>
           <Faq items={SPEAKING_FAQ} />

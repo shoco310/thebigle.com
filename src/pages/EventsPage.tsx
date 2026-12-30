@@ -2,6 +2,7 @@ import { areaStyle, AreaTag, Breadcrumbs, RelatedServices, ServiceName } from '.
 import { areaOf } from '../content/areas'
 import { EVENT_SERVICE } from '../content/services'
 import { CtaBand, EngagementTable, Faq, PageHero } from '../components/Parts'
+import { EventRecords } from '../components/Records'
 import { contactHref } from '../content/contact'
 import { ILLUST } from '../content/illustrations'
 import {
@@ -127,6 +128,8 @@ export default function EventsPage() {
       </section>
 
       <EngagementTable texts={EVENT_ENGAGEMENTS} />
+
+      <EventRecords />
 
       <section className="section section--paper section--rule">
         <div className="container split">

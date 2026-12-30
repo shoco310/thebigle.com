@@ -113,6 +113,9 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
               </div>
             ))}
           </dl>
+          {s.slug === 'technical-branding' && (
+            <a className="more" href="/speaking/#records">代表者の技術広報に関する登壇・執筆実績</a>
+          )}
         </div>
       </section>
 
