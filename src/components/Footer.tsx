@@ -1,6 +1,7 @@
-import { ALL_SERVICES } from '../content/services'
+import { AREAS } from '../content/areas'
 import { CONTACT_EMAIL, contactHref } from '../content/contact'
 import { MESSAGE_JP } from '../content/brand'
+import { areaStyle } from './Areas'
 import { MessageEn } from './Parts'
 import { SOCIALS } from '../content/socials'
 
@@ -18,17 +19,24 @@ export default function Footer() {
           </div>
 
           <nav className="footer__nav" aria-label="フッターナビゲーション">
-            <div className="footer__nav-col">
-              <p className="footer__nav-heading">サービス</p>
-              <a href="/services/" className="footer__nav-link">サービス一覧</a>
-              {ALL_SERVICES.map((s) => (
-                <a key={s.slug} href={`/services/${s.slug}/`} className="footer__nav-link">{s.nameJp}</a>
-              ))}
+            <div className="footer__services">
+              <a href="/services/" className="footer__nav-heading">サービス一覧</a>
+              <div className="footer__areas">
+                {AREAS.map((area) => (
+                  <div key={area.id} style={areaStyle(area)}>
+                    <p id={`footer-${area.id}`} className="footer__area">{area.nameJp}</p>
+                    <ul aria-labelledby={`footer-${area.id}`}>
+                      {area.services.map((s) => (
+                        <li key={s.href}><a href={s.href} className="footer__nav-link">{s.name}</a></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="footer__nav-col">
               <p className="footer__nav-heading">会社情報</p>
               <a href="/approach/" className="footer__nav-link">支援の進め方</a>
-              <a href="/speaking/" className="footer__nav-link">講演・研修</a>
               <a href="/about/" className="footer__nav-link">企業理念・代表プロフィール</a>
               <a href={contactHref()} className="footer__nav-link">お問い合わせ</a>
             </div>

@@ -12,7 +12,6 @@ export type ServiceSummary = {
   slug: ServiceSlug
   nameJp: string
   nameEn: string
-  title: string
   description: string
 }
 
@@ -30,7 +29,7 @@ export type Service = ServiceSummary & {
   value: string
   audience: string
   issues: string[]
-  support: { title: string; detail?: string }[]
+  support: { title: string; detail: string }[]
   deliverables: string[]
   metrics: string[]
   metricsNote?: string
@@ -75,7 +74,6 @@ export const CORE_SERVICES: Service[] = [
       },
     ],
     cta: '開発者マーケティングについて相談する',
-    title: '開発者マーケティング支援',
     description:
       '開発者が製品を知り、学び、使い続けるための接点を設計。開発者向けSaaS・API・開発ツールの戦略、技術コンテンツ、イベント、利用促進、測定までを支援します。',
   },
@@ -113,7 +111,6 @@ export const CORE_SERVICES: Service[] = [
       },
     ],
     cta: '技術広報について相談する',
-    title: '技術広報・技術ブランディング支援',
     description:
       '開発現場の価値を、技術者の理解と信頼につなげる。発信戦略、テックブログの企画・編集、登壇やカンファレンス協賛、継続できる運用体制づくりを支援します。',
   },
@@ -165,7 +162,6 @@ export const CORE_SERVICES: Service[] = [
       },
     ],
     cta: '採用広報について相談する',
-    title: '採用広報・採用マーケティング支援',
     description:
       '候補者の企業理解を深め、納得して選べる採用コミュニケーションへ。エンジニアをはじめとする専門職採用の戦略、コンテンツ、チャネル、効果検証を支援します。',
   },
@@ -211,30 +207,16 @@ export const CORE_SERVICES: Service[] = [
       },
     ],
     cta: 'コミュニティマーケティングについて相談する',
-    title: 'コミュニティマーケティング支援',
     description:
       'ユーザーとの継続的な関係を、学び・活用・次の価値につなげる。ユーザーコミュニティの戦略、立ち上げ、活性化、アンバサダー制度、改善までを支援します。',
   },
 ]
 
-/** 4サービスを横断する専門支援。ページの内容は content/events.ts にある */
+/** ページの内容は content/events.ts にある */
 export const EVENT_SERVICE: ServiceSummary = {
   slug: 'events',
-  nameJp: 'イベント企画・運営',
-  nameEn: 'Event Design & Management',
-  title: 'イベント企画・運営支援',
+  nameJp: 'カンファレンス・イベント企画運営',
+  nameEn: 'Conference & Event Production',
   description:
-    'カンファレンス、ユーザー会、ハッカソンから採用イベントまで。目的の設計からプログラム企画、集客、運営、開催後の改善まで一貫して支援します。',
+    'カンファレンス・イベント企画運営（Conference & Event Production）。ユーザー会、ハッカソンから採用イベントまで、目的の設計からプログラム企画、集客、運営、開催後の改善まで一貫して支援します。',
 }
-
-export const ALL_SERVICES: ServiceSummary[] = [...CORE_SERVICES, EVENT_SERVICE]
-
-/** 4サービスで活用する実行手段 */
-export const CROSS_FUNCTIONS: { name: string; example: string; href?: string }[] = [
-  { name: 'イベント企画・運営', example: '勉強会、ハンズオン、カンファレンスの企画・進行', href: '/services/events/' },
-  { name: 'コンテンツ企画・制作ディレクション', example: '技術記事、インタビュー、製品活用コンテンツ' },
-  { name: 'チャネル・広告運用', example: '届けたい相手に合わせた媒体の選定と運用支援' },
-  { name: 'プロジェクトマネジメント', example: '関係者の調整、スケジュールとタスクの管理' },
-  { name: '分析・改善', example: '指標の設計、振り返り、次の施策の優先付け' },
-  { name: 'ナレッジ移管', example: '手順書やテンプレートの整備、担当者への引き継ぎ' },
-]

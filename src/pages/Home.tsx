@@ -1,13 +1,12 @@
-import type { CSSProperties } from 'react'
-import EventPromo from '../components/EventPromo'
+import { areaStyle, ServiceName } from '../components/Areas'
 import Hero from '../components/Hero'
 import { CtaBand, EngagementLinks, Illustration } from '../components/Parts'
 import { VISION_LEAD } from '../content/brand'
 import { ILLUST } from '../content/illustrations'
-import { CORE_SERVICES, CROSS_FUNCTIONS } from '../content/services'
+import { AREAS, CAPABILITIES } from '../content/areas'
 import { contactHref } from '../content/contact'
 
-// サービスの比較や成果物は /services/ に集約し、トップでは名称と一言だけを載せる
+// サービスの比較や成果物は /services/ に集約し、トップでは事業領域とサービス名だけを載せる
 const ISSUES = [
   '技術的な強みがあるのに、外部に十分に伝わっていない。',
   '専門職の採用で、候補者に仕事や組織の魅力を理解してもらえない。',
@@ -21,19 +20,16 @@ const VALUES = [
     title: '目的と対象者を整理し、戦略を設計する',
     text: '誰に、何を、なぜ届けるのかを最初に決めます。今ある施策も見直し、優先順位をつけます。',
     image: ILLUST.strategy,
-    accent: 'var(--c-sky)',
   },
   {
     title: '技術・事業・人事をつなぎ、実行を進める',
     text: '部門ごとの事情や言葉の違いを整理しながら、企画、制作、当日の運営まで関係者と一緒に進めます。',
     image: ILLUST.execution,
-    accent: 'var(--c-coral)',
   },
   {
     title: '効果を確かめ、社内で続けられる形にする',
     text: '目的に合った指標を決めて振り返ります。手順や判断の理由も残し、社内の担当者へ引き継ぎます。',
     image: ILLUST.measurement,
-    accent: 'var(--c-violet)',
   },
 ]
 
@@ -69,35 +65,31 @@ export default function Home() {
       <section className="section section--paper">
         <div className="container">
           <p className="section-label">サービス</p>
-          <h2 className="section-heading">4つの専門サービス</h2>
-          <ul className="service-links">
-            {CORE_SERVICES.map((s) => (
-              <li key={s.slug}>
-                <a href={`/services/${s.slug}/`}>
-                  <span className="service-links__body">
-                    <strong>
-                      {/* 長いカタカナ語の途中で改行させない */}
-                      {s.nameJp.split(/(マーケティング|ブランディング)/).map((t) => /ング$/.test(t) ? <span key={t} className="nowrap">{t}</span> : t)}
-                    </strong>
-                    <span>{s.summary}</span>
-                  </span>
-                  <Illustration image={s.image} sizes="(max-width: 599px) 45vw, 280px" decorative />
-                </a>
-              </li>
+          <h2 className="section-heading">人と技術の可能性を、広げる。</h2>
+          <p className="section-intro">
+            技術広報、採用広報、開発者・コミュニティ支援、イベントプロデュース、講演・人材育成。企業の課題に合わせた支援を通じて、技術と人をつなぎ、事業と組織の成長を支えます。
+          </p>
+          <div className="home-areas">
+            {AREAS.map((area) => (
+              <article key={area.id} style={areaStyle(area)}>
+                <Illustration image={area.image} />
+                <h3 className="home-areas__title">{area.nameJp}</h3>
+                <p className="home-areas__en" lang="en">{area.nameEn}</p>
+                <p className="home-areas__lead">{area.lead}</p>
+                <ul>
+                  {area.services.map((s) => <li key={s.href}><a className="more" href={s.href}><span><ServiceName name={s.name} /></span></a></li>)}
+                </ul>
+              </article>
             ))}
-          </ul>
-          <h3 className="cross-title">4つのサービスを横断する支援</h3>
-          <ul className="chips">
-            {CROSS_FUNCTIONS.map((f) => <li key={f.name}>{f.name}</li>)}
-          </ul>
-          <div className="link-row">
-            <a className="btn btn--primary" href="/services/">目的からサービスを選ぶ</a>
+          </div>
+          <div className="home-common">
+            <h3>すべての事業領域に共通する支援</h3>
+            <ul className="chips">
+              {CAPABILITIES.map((c) => <li key={c.name}>{c.name}</li>)}
+            </ul>
+            <a className="btn btn--primary" href="/services/">サービス一覧を見る</a>
           </div>
         </div>
-      </section>
-
-      <section className="section section--paper section--joined">
-        <div className="container"><EventPromo /></div>
       </section>
 
       <section className="section">
@@ -110,7 +102,7 @@ export default function Home() {
             </p>
           </div>
           {VALUES.map((v, i) => (
-            <article key={v.title} className="value" style={{ '--accent': v.accent } as CSSProperties}>
+            <article key={v.title} className="value">
               <div>
                 <p className="value__num" aria-hidden="true">0{i + 1}</p>
                 <h3 className="value__title">{v.title}</h3>
@@ -127,22 +119,6 @@ export default function Home() {
             </div>
             <EngagementLinks />
           </div>
-        </div>
-      </section>
-
-      <section className="section section--paper">
-        <div className="container">
-          <article className="entry entry--soft">
-            <div className="entry__body">
-              <p className="section-label">講演・研修</p>
-              <h2 className="section-heading">講演・研修・モデレーション</h2>
-              <p className="body-text">
-                企業内研修、カンファレンス、パネルディスカッションなど、目的と聴衆に合わせてお引き受けします。
-              </p>
-              <a className="btn btn--primary" href="/speaking/">講演・研修について見る</a>
-            </div>
-            <Illustration image={ILLUST.speaking} className="entry__image" />
-          </article>
         </div>
       </section>
 

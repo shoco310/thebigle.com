@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { areaOf } from './content/areas'
 import { CORE_SERVICES, EVENT_SERVICE, type ServiceSummary } from './content/services'
 import { CONTACT_EMAIL } from './content/contact'
 import { MESSAGE_EN, MESSAGE_JP } from './content/brand'
@@ -41,19 +42,40 @@ const ORGANIZATION = {
 
 const page = (title: string) => `${title} | ${SITE_NAME}`
 
-const serviceRoute = (s: ServiceSummary, element: ReactElement): Route => ({
-  path: `/services/${s.slug}/`,
-  title: page(s.title),
+/** 画面のパンくずと同じ階層を、検索エンジンにも伝える */
+const breadcrumbs = (path: string, name: string) => {
+  const area = areaOf(path)!
+  const items = [
+    { name: 'ホーム', path: '/' },
+    { name: 'サービス', path: '/services/' },
+    ...(area.nameJp === name ? [] : [{ name: area.nameJp, path: `/services/#${area.id}` }]),
+    { name, path },
+  ]
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: SITE_URL + item.path })),
+  }
+}
+
+const serviceRoute = (path: string, s: Omit<ServiceSummary, 'slug'>, element: ReactElement): Route => ({
+  path,
+  title: page(s.nameJp),
   description: s.description,
   element,
   jsonLd: {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: s.nameJp,
-    alternateName: s.nameEn,
-    description: s.description,
-    url: `${SITE_URL}/services/${s.slug}/`,
-    provider: ORGANIZATION,
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: s.nameJp,
+        alternateName: s.nameEn,
+        serviceType: areaOf(path)!.nameJp,
+        description: s.description,
+        url: SITE_URL + path,
+        provider: ORGANIZATION,
+      },
+      breadcrumbs(path, s.nameJp),
+    ],
   },
 })
 
@@ -69,11 +91,11 @@ export const ROUTES: Route[] = [
     path: '/services/',
     title: page('サービス一覧'),
     description:
-      '開発者マーケティング、技術広報・技術ブランディング、採用広報・採用マーケティング、コミュニティマーケティング。目的に合わせた4つの専門サービスの違いと選び方をご紹介します。',
+      '技術・採用広報、開発者・コミュニティ支援、イベントプロデュース、講演・人材育成。目的に合わせて選べる4つの事業領域と7つのサービスをご紹介します。',
     element: <ServicesPage />,
   },
-  ...CORE_SERVICES.map((s) => serviceRoute(s, <ServiceDetail service={s} />)),
-  serviceRoute(EVENT_SERVICE, <EventsPage />),
+  ...CORE_SERVICES.map((s) => serviceRoute(`/services/${s.slug}/`, s, <ServiceDetail service={s} />)),
+  serviceRoute('/services/events/', EVENT_SERVICE, <EventsPage />),
   {
     path: '/approach/',
     title: page('支援形態・進め方'),
@@ -81,13 +103,12 @@ export const ROUTES: Route[] = [
       '現状分析・戦略設計、アドバイザリー、立ち上げ・体制構築、継続的な伴走支援、個別プロジェクト。課題の成熟度や社内の実行体制に合わせた関わり方と進め方をご紹介します。',
     element: <ApproachPage />,
   },
-  {
-    path: '/speaking/',
-    title: page('講演・研修・モデレーション'),
+  serviceRoute('/speaking/', {
+    nameJp: '講演・研修・ワークショップ',
+    nameEn: 'Speaking & Learning',
     description:
-      '開発者マーケティング、技術広報、採用広報、コミュニティ運営、AI活用、キャリア形成、地域DXなどをテーマに、目的や対象者に合わせた講演・研修・モデレーションを行います。',
-    element: <SpeakingPage />,
-  },
+      '登壇・講演・モデレーションと、企業内研修・ワークショップ。技術広報、採用広報、コミュニティ運営、AI活用、キャリア形成などをテーマに、目的や対象者に合わせた学びの場を提供します。',
+  }, <SpeakingPage />),
   {
     path: '/about/',
     title: '企業理念・代表プロフィール｜THE BIGLE株式会社',

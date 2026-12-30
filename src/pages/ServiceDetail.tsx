@@ -1,12 +1,22 @@
+import { areaStyle, AreaTag, Breadcrumbs, RelatedServices, ServiceName } from '../components/Areas'
+import { areaOf } from '../content/areas'
 import { CtaBand, EngagementLinks, Faq, PageHero } from '../components/Parts'
 import type { Service } from '../content/services'
 import { COMMON_FAQ } from '../content/approach'
 import { contactHref } from '../content/contact'
 
 export default function ServiceDetail({ service: s }: { service: Service }) {
+  const path = `/services/${s.slug}/`
+  const area = areaOf(path)!
   return (
-    <>
-      <PageHero label="サービス" title={s.nameJp} lead={s.statement} image={s.image}>
+    <div style={areaStyle(area)}>
+      <PageHero
+        breadcrumbs={<Breadcrumbs current={s.nameJp} path={path} />}
+        label={<AreaTag area={area} />}
+        title={<ServiceName name={s.nameJp} />}
+        lead={s.statement}
+        image={s.image}
+      >
         <a className="btn btn--primary" href={contactHref(s.slug)}>{s.cta}</a>
       </PageHero>
 
@@ -39,20 +49,14 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
       <section className="section section--paper section--tight">
         <div className="container">
           <h2 className="section-heading section-heading--sm">支援内容</h2>
-          {s.support.every((item) => item.detail) ? (
-            <dl className="support-table">
-              {s.support.map((item) => (
-                <div key={item.title}>
-                  <dt>{item.title}</dt>
-                  <dd>{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <ol className="support-steps">
-              {s.support.map((item) => <li key={item.title}>{item.title}</li>)}
-            </ol>
-          )}
+          <dl className="support-table">
+            {s.support.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -91,12 +95,14 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
         </div>
       </section>
 
+      <RelatedServices path={path} />
+
       <CtaBand
         heading="課題がまだ整理できていなくても、ご相談ください。"
         text="現状を伺い、必要な支援内容や進め方を一緒に検討します。"
         href={contactHref(s.slug)}
         label={s.cta}
       />
-    </>
+    </div>
   )
 }

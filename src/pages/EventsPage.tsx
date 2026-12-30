@@ -1,20 +1,27 @@
+import { areaStyle, AreaTag, Breadcrumbs, RelatedServices } from '../components/Areas'
+import { areaOf } from '../content/areas'
+import { EVENT_SERVICE } from '../content/services'
 import { CtaBand, Faq, Illustration } from '../components/Parts'
 import { contactHref } from '../content/contact'
 import { ILLUST } from '../content/illustrations'
 import {
-  EVENT_DELIVERABLES, EVENT_ENGAGEMENTS, EVENT_FAQ, EVENT_FEATURES, EVENT_ISSUES, EVENT_METRICS, EVENT_PROCESS, EVENT_TYPES,
+  EVENT_DELIVERABLES, EVENT_ENGAGEMENTS, EVENT_FAQ, EVENT_FEATURES, EVENT_ISSUES, EVENT_METRICS, EVENT_PHASES, EVENT_TYPES,
 } from '../content/events'
 
+const PATH = '/services/events/'
 const CTA = 'イベント企画について相談する'
 
 export default function EventsPage() {
+  const area = areaOf(PATH)!
   return (
-    <>
+    <div style={areaStyle(area)}>
       <section className="page-hero">
+        <div className="container"><Breadcrumbs current={EVENT_SERVICE.nameJp} path={PATH} /></div>
         <div className="container event-hero">
           <div>
-            <p className="event-hero__en" lang="en">EVENT DESIGN &amp; MANAGEMENT</p>
-            <h1 className="event-hero__title"><span className="nowrap">イベント</span><span className="nowrap">企画・運営</span></h1>
+            <AreaTag area={area} />
+            <h1 className="event-hero__title"><span className="nowrap">カンファレンス・</span><span className="nowrap">イベント企画運営</span></h1>
+            <p className="event-hero__en" lang="en">{EVENT_SERVICE.nameEn}</p>
             <p className="event-hero__message">
               <span className="nowrap">開催することが</span><span className="nowrap">ゴールではない。</span><br />
               <span className="nowrap">その先の変化まで、</span><span className="nowrap">デザインする。</span>
@@ -71,17 +78,26 @@ export default function EventsPage() {
       <section className="section section--paper">
         <div className="container">
           <h2 className="section-heading">支援プロセス</h2>
-          <ol className="event-process">
-            {EVENT_PROCESS.map((step, i) => (
-              <li key={step.title}>
-                <p className="event-process__when">{step.when}</p>
-                <span className="event-process__num" aria-hidden="true">0{i + 1}</span>
-                <h3>{step.title}</h3>
-                <ul>
-                  {step.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </li>
-            ))}
+          <ol className="event-phases">
+            {EVENT_PHASES.map((phase, p) => {
+              const offset = EVENT_PHASES.slice(0, p).reduce((sum, prev) => sum + prev.steps.length, 0)
+              return (
+                <li key={phase.name}>
+                  <h3 className="event-phases__name">{phase.name}</h3>
+                  <ol className="event-process" start={offset + 1}>
+                    {phase.steps.map((step, i) => (
+                      <li key={step.title}>
+                        <span className="event-process__num" aria-hidden="true">0{offset + i + 1}</span>
+                        <h4>{step.title}</h4>
+                        <ul>
+                          {step.items.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+              )
+            })}
           </ol>
           <p className="note">各業務の実行範囲は、開催規模やクライアントの体制に応じて個別に調整します。</p>
         </div>
@@ -128,12 +144,14 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section className="section section--paper">
+      <section className="section section--paper section--rule">
         <div className="container split">
           <h2 className="section-heading">よくあるご質問</h2>
           <Faq items={EVENT_FAQ} />
         </div>
       </section>
+
+      <RelatedServices path={PATH} />
 
       <CtaBand
         heading="次のイベントを、事業の成長につながる機会に。"
@@ -141,6 +159,6 @@ export default function EventsPage() {
         href={contactHref('events')}
         label={CTA}
       />
-    </>
+    </div>
   )
 }

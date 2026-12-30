@@ -22,8 +22,9 @@ export function MessageEn({ className }: { className: string }) {
 }
 
 /** 下層ページ共通のヒーロー */
-export function PageHero({ label, title, lead, image, children }: {
-  label: string
+export function PageHero({ breadcrumbs, label, title, lead, image, children }: {
+  breadcrumbs?: ReactNode
+  label?: ReactNode
   title: ReactNode
   lead?: ReactNode
   image?: IllustrationData
@@ -31,9 +32,10 @@ export function PageHero({ label, title, lead, image, children }: {
 }) {
   return (
     <section className="page-hero">
+      {breadcrumbs && <div className="container">{breadcrumbs}</div>}
       <div className={`container${image ? ' page-hero__inner--image' : ''}`}>
         <div>
-          <p className="hero__eyebrow">{label}</p>
+          {typeof label === 'string' ? <p className="hero__eyebrow">{label}</p> : label}
           <h1 className="page-hero__title">{title}</h1>
           {lead && <p className="page-hero__lead">{lead}</p>}
           {children}

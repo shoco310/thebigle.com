@@ -14,7 +14,7 @@ THE BIGLEから支給された11点を使っています。色と縦横比は変
 | `strategy` | 06 | トップ「支援の進め方」01 |
 | `execution` | 07 | トップ「支援の進め方」02 |
 | `measurement-enablement` | 08 | トップ「支援の進め方」03 |
-| `speaking-training` | 09 | トップ、講演・研修 |
-| `event-design-management` | 10 | トップ、サービス一覧、イベント企画・運営 |
+| `speaking-training` | 09 | トップ、サービス一覧、講演・研修・ワークショップ |
+| `event-design-management` | 10 | トップ、サービス一覧、カンファレンス・イベント企画運営 |
 
 書き出し例: `cwebp -q 86 -alpha_q 95 -m 6 -metadata icc -resize 1200 0 01-vision.png -o vision-1200.webp`
