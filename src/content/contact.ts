@@ -20,9 +20,9 @@ export const CONTACT_EMAIL = 'info@thebigle.com'
 export const contactHref = (category?: ContactCategory) =>
   category ? `/contact/?category=${category}` : '/contact/'
 
-// Formspree を使う場合: https://formspree.io でフォームを作成し、
-// 発行された 8 文字の ID（例: xabc1234）を環境変数 VITE_FORMSPREE_ID に設定してください。
-// 空のままだと mailto: フォールバックが動作します（設定不要ですぐ使えます）。
-export const FORMSPREE_ID: string = import.meta.env.VITE_FORMSPREE_ID ?? ''
+// 受信API(contact-api/)の URL と Turnstile のサイトキー。どちらも公開してよい値で、.env.production に設定する。
+// 両方そろうまでは、メールアプリを開く mailto: 方式で動く。
+export const CONTACT_API_URL: string = import.meta.env.VITE_CONTACT_API_URL ?? ''
+export const TURNSTILE_SITE_KEY: string = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 
-export const IS_FORMSPREE_ACTIVE = FORMSPREE_ID.length > 0
+export const IS_CONTACT_API_ACTIVE = CONTACT_API_URL !== '' && TURNSTILE_SITE_KEY !== ''

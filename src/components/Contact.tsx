@@ -3,9 +3,11 @@ import {
   CONTACT_CATEGORIES,
   CONTACT_EMAIL,
   CONTACT_STAGES,
-  FORMSPREE_ID,
-  IS_FORMSPREE_ACTIVE,
+  CONTACT_API_URL,
+  IS_CONTACT_API_ACTIVE,
+  TURNSTILE_SITE_KEY,
 } from '../content/contact'
+import Turnstile from './Turnstile'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
 type Fields = Record<'name' | 'company' | 'email' | 'category' | 'stage' | 'message', string>
@@ -48,6 +50,8 @@ export default function Contact() {
   const [category, setCategory] = useState('')
   const successRef = useRef<HTMLDivElement>(null)
   const sendingRef = useRef(false)
+  const tokenRef = useRef('')
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0)
 
   // サービスページから渡された相談領域を選択済みにする
   useEffect(() => {
@@ -86,14 +90,20 @@ export default function Contact() {
       return
     }
 
-    if (IS_FORMSPREE_ACTIVE) {
+    if (IS_CONTACT_API_ACTIVE) {
+      const token = tokenRef.current
+      if (!token) {
+        setErrorMsg(`送信前の自動確認が終わっていません。数秒待ってから、もう一度お試しください。解決しない場合は、直接 ${CONTACT_EMAIL} までご連絡ください。`)
+        setStatus('error')
+        return
+      }
       sendingRef.current = true
       setStatus('sending')
       try {
-        const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        const res = await fetch(CONTACT_API_URL, {
           method: 'POST',
-          body: data,
-          headers: { Accept: 'application/json' },
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...fields, consent: true, turnstileToken: token }),
         })
 
         if (res.ok) {
@@ -101,19 +111,20 @@ export default function Contact() {
           form.reset()
           setCategory('')
         } else {
-          setErrorMsg(`送信に失敗しました。お手数ですが、直接 ${CONTACT_EMAIL} までご連絡ください。`)
+          setErrorMsg(`送信に失敗しました。もう一度お試しいただくか、直接 ${CONTACT_EMAIL} までご連絡ください。`)
           setStatus('error')
         }
       } catch {
-        setErrorMsg(`ネットワークエラーが発生しました。お手数ですが、直接 ${CONTACT_EMAIL} までご連絡ください。`)
+        setErrorMsg(`ネットワークエラーが発生しました。もう一度お試しいただくか、直接 ${CONTACT_EMAIL} までご連絡ください。`)
         setStatus('error')
       } finally {
         sendingRef.current = false
+        setTurnstileResetKey((k) => k + 1)
       }
       return
     }
 
-    // Formspree 未設定 → メールアプリを開く mailto: フォールバック
+    // 受信API 未設定 → メールアプリを開く mailto: フォールバック
     const subject = encodeURIComponent(`【お問い合わせ】${fields.category} — ${fields.name}`)
     const body = encodeURIComponent(buildMailtoBody(fields))
     window.open(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`)
@@ -133,7 +144,7 @@ export default function Contact() {
         {status === 'success' && (
           <div ref={successRef} className="form-success" role="status" tabIndex={-1}>
             <p className="form-success__icon" aria-hidden="true">✓</p>
-            {IS_FORMSPREE_ACTIVE ? (
+            {IS_CONTACT_API_ACTIVE ? (
               <>
                 <h2 className="form-success__title">お問い合わせを受け付けました</h2>
                 <p className="form-success__text">2〜3営業日以内にご返信いたします。</p>
@@ -163,20 +174,20 @@ export default function Contact() {
           <div className="form-row">
             <div className="form-group">
               <label className="form-label" htmlFor="name">お名前<Required /></label>
-              <input id="name" name="name" type="text" className="form-input" placeholder="山田 花子"
+              <input id="name" name="name" type="text" className="form-input" maxLength={100} placeholder="山田 花子"
                 required autoComplete="name" {...errorProps('name')} />
               {errorText('name')}
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="company">会社名<Optional /></label>
-              <input id="company" name="company" type="text" className="form-input"
+              <input id="company" name="company" type="text" className="form-input" maxLength={200}
                 placeholder="株式会社 Example" autoComplete="organization" />
             </div>
           </div>
 
           <div className="form-group">
             <label className="form-label" htmlFor="email">メールアドレス<Required /></label>
-            <input id="email" name="email" type="email" className="form-input"
+            <input id="email" name="email" type="email" className="form-input" maxLength={254}
               placeholder="hanako@example.com" required autoComplete="email" {...errorProps('email')} />
             {errorText('email')}
           </div>
@@ -202,7 +213,7 @@ export default function Contact() {
 
           <div className="form-group">
             <label className="form-label" htmlFor="message">相談内容<Required /></label>
-            <textarea id="message" name="message" className="form-textarea" rows={7}
+            <textarea id="message" name="message" className="form-textarea" rows={7} maxLength={5000}
               placeholder="現在の課題、検討していること、体制などをお書きください。"
               required {...errorProps('message')} />
             {errorText('message')}
@@ -219,16 +230,24 @@ export default function Contact() {
             {errorText('consent')}
           </div>
 
+          {IS_CONTACT_API_ACTIVE && (
+            <Turnstile
+              siteKey={TURNSTILE_SITE_KEY}
+              resetKey={turnstileResetKey}
+              onToken={(token) => { tokenRef.current = token }}
+            />
+          )}
+
           {status === 'error' && <p className="form-error-msg" role="alert">{errorMsg}</p>}
 
           <div className="form-submit">
             <p className="form-note">
-              {IS_FORMSPREE_ACTIVE
+              {IS_CONTACT_API_ACTIVE
                 ? '2〜3営業日以内にご返信いたします。'
                 : 'ボタンを押すとメールアプリが開きます。2〜3営業日以内にご返信いたします。'}
             </p>
             <button type="submit" className="btn btn--submit" disabled={status === 'sending'}>
-              {status === 'sending' ? '送信中...' : IS_FORMSPREE_ACTIVE ? '送信する' : 'メールを作成する'}
+              {status === 'sending' ? '送信中...' : IS_CONTACT_API_ACTIVE ? '送信する' : 'メールを作成する'}
             </button>
           </div>
         </form>

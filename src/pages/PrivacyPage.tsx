@@ -1,5 +1,5 @@
 import { PageHero } from '../components/Parts'
-import { CONTACT_EMAIL, IS_FORMSPREE_ACTIVE } from '../content/contact'
+import { CONTACT_EMAIL, IS_CONTACT_API_ACTIVE } from '../content/contact'
 
 const ExternalLink = ({ href, children }: { href: string; children: string }) => (
   <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{children}</a>
@@ -41,11 +41,19 @@ export default function PrivacyPage() {
 
             <h2>4. 業務の委託</h2>
             <p>利用目的の達成に必要な範囲で、個人データの取り扱いを外部の事業者に委託することがあります。その場合は、委託先を適切に選定し、必要かつ適切な監督を行います。</p>
-            {IS_FORMSPREE_ACTIVE && (
-              <p>
-                お問い合わせフォームの送信には、米国のFormspree, Inc.が提供するサービスを利用しています。フォームに入力された情報は、同社のサーバーを経由して当社に届きます。同社での取り扱いは、
-                <ExternalLink href="https://formspree.io/legal/privacy-policy/">同社のプライバシーポリシー</ExternalLink>をご確認ください。
-              </p>
+            {IS_CONTACT_API_ACTIVE && (
+              <>
+                <p>お問い合わせフォームに入力された情報は、次の米国の事業者のサービスを通じて、当社にメールで届きます。</p>
+                <ul>
+                  <li>
+                    Vercel Inc.(フォームの受信処理): <ExternalLink href="https://vercel.com/legal/privacy-policy">プライバシーポリシー</ExternalLink>
+                  </li>
+                  <li>
+                    Resend(メールの送信): <ExternalLink href="https://resend.com/legal/privacy-policy">プライバシーポリシー</ExternalLink>
+                  </li>
+                </ul>
+                <p>メールの内容と送信記録は、米国にあるResendのサーバーに保存されることがあります。</p>
+              </>
             )}
 
             <h2>5. 安全管理と保管期間</h2>
@@ -59,6 +67,13 @@ export default function PrivacyPage() {
               <ExternalLink href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleアナリティクス オプトアウト アドオン</ExternalLink>をご利用ください。
             </p>
             <p>また、文字の表示にGoogle Fontsを利用しており、表示の際にIPアドレス等がGoogle LLCに送信されます。</p>
+
+            {IS_CONTACT_API_ACTIVE && (
+              <p>
+                お問い合わせページでは、迷惑送信を防ぐため、米国のCloudflare, Inc.が提供するTurnstileを利用しています。Turnstileは、IPアドレスやブラウザ、端末等の情報を同社に送信し、自動プログラムによる送信かどうかを判定します。詳しくは
+                <ExternalLink href="https://www.cloudflare.com/privacypolicy/">同社のプライバシーポリシー</ExternalLink>をご確認ください。
+              </p>
+            )}
 
             <h2>7. 開示等のご請求</h2>
             <p>ご本人から、保有個人データの利用目的の通知、開示、訂正、追加、削除、利用停止、消去、第三者提供の停止等のご請求があった場合は、ご本人であることを確認したうえで、法令に従って遅滞なく対応します。下記の窓口までご連絡ください。</p>
