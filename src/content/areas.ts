@@ -74,9 +74,9 @@ const pagePath = (href: string) => href.split('#')[0]
 export const areaOf = (path: string) => AREAS.find((a) => a.services.some((s) => pagePath(s.href) === path))
 
 const RELATED: Record<string, string[]> = {
-  '/services/technical-branding/': ['/services/recruitment-marketing/', '/services/events/', SPEAKING.href],
+  '/services/technical-branding/': ['/services/recruitment-marketing/', '/services/developer-marketing/', '/services/events/'],
   '/services/recruitment-marketing/': ['/services/technical-branding/', '/services/events/', TRAINING.href],
-  '/services/developer-marketing/': ['/services/community-marketing/', '/services/events/', '/services/technical-branding/'],
+  '/services/developer-marketing/': ['/services/community-marketing/', '/services/technical-branding/', '/services/events/'],
   '/services/community-marketing/': ['/services/developer-marketing/', '/services/events/', SPEAKING.href],
   '/services/events/': ['/services/community-marketing/', '/services/technical-branding/', SPEAKING.href],
   '/speaking/': ['/services/events/', '/services/technical-branding/', '/services/recruitment-marketing/'],

@@ -33,7 +33,7 @@ function CoreServices({ area }: { area: Area }) {
               <dl className="service-row__facts">
                 <div>
                   <dt>支援すること</dt>
-                  <dd>{s.support.map((item) => item.title).join('、')}</dd>
+                  <dd>{s.support.join('、')}</dd>
                 </div>
                 <div>
                   <dt>成果物の例</dt>
