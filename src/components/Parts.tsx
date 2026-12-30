@@ -60,12 +60,14 @@ export function CtaBand({ heading, text, href, label }: {
 }) {
   return (
     <section className="cta-band">
-      <div className="container cta-band__inner">
-        <div>
-          <h2 className="cta-band__heading">{heading}</h2>
-          <p className="cta-band__text">{text}</p>
+      <div className="container">
+        <div className="cta-band__inner">
+          <div>
+            <h2 className="cta-band__heading">{heading}</h2>
+            <p className="cta-band__text">{text}</p>
+          </div>
+          <a className="btn btn--accent" href={href}>{label}</a>
         </div>
-        <a className="btn btn--accent" href={href}>{label}</a>
       </div>
     </section>
   )
