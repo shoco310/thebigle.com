@@ -1,5 +1,5 @@
 /**
- * 代表者個人の実績(2025年版レジュメに記載のもの)。THE BIGLE の法人実績ではない。
+ * 代表者個人の実績(2025年版レジュメに記載のものと、本人から追加で確認したもの)。THE BIGLE の法人実績ではない。
  * タイトルとリンク先は2026年12月30日に公開ページで確認した。公開ページがなくなったものはリンクを付けない。
  */
 export type RecordLink = { label: string; href: string }
@@ -90,9 +90,13 @@ export const EVENT_RECORDS: EventRecord[] = [
     links: [{ label: 'イベント', href: 'https://cto-a.org/dxd2024' }],
   },
   {
-    name: 'OutSystems Developer Day Tokyo 2024',
+    name: 'OutSystems Developer Day Tokyo 2024・2025、Nagoya 2026',
     role: '実行委員長：全体統括、プロジェクト推進',
-    links: [{ label: 'イベント', href: 'https://usergroups.outsystems.com/events/details/outsystems-inc-tokyo-presents-osug-developer-day-tokyo/' }],
+    links: [
+      { label: '2024', href: 'https://usergroups.outsystems.com/events/details/outsystems-inc-tokyo-presents-osug-developer-day-tokyo/' },
+      { label: '2025', href: 'https://usergroups.outsystems.com/events/details/outsystems-inc-tokyo-presents-developer-day-tokyo-2025/' },
+      { label: '2026', href: 'https://usergroups.outsystems.com/events/details/outsystems-inc-nagoya-presents-developer-day-nagoya-2026/' },
+    ],
   },
   {
     name: 'GDG DevFest Tokyo 2019・2020・2021・2023',
