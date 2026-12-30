@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { MESSAGE_EN } from '../content/brand'
 import type { IllustrationData } from '../content/illustrations'
-import { ENGAGEMENTS, PROCESS } from '../content/approach'
+import { ENGAGEMENTS } from '../content/approach'
 
 export function Illustration({ image, className, sizes = '(max-width: 767px) 90vw, 580px', eager = false, decorative = false }: {
   image: IllustrationData
@@ -43,21 +43,6 @@ export function PageHero({ breadcrumbs, label, title, lead, image, children }: {
         {image && <Illustration image={image} className="page-hero__image" eager />}
       </div>
     </section>
-  )
-}
-
-/** 支援の進め方(5段階) */
-export function ProcessSteps() {
-  return (
-    <ol className="process">
-      {PROCESS.map((step, i) => (
-        <li key={step.nameJp} className="process__step">
-          <span className="process__num" aria-hidden="true">{i + 1}</span>
-          <h3 className="process__jp">{step.nameJp}</h3>
-          <p className="process__detail">{step.detail}</p>
-        </li>
-      ))}
-    </ol>
   )
 }
 

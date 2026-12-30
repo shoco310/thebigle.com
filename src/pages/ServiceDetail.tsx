@@ -3,7 +3,7 @@ import { areaOf } from '../content/areas'
 import { CtaBand, Faq, PageHero } from '../components/Parts'
 import type { Service } from '../content/services'
 import { SERVICE_DETAILS, type ServiceDetailContent } from '../content/service-details'
-import { COMMON_FAQ } from '../content/approach'
+import { UNDECIDED_FAQ } from '../content/approach'
 import { contactHref } from '../content/contact'
 
 function Journey({ loop, stages, note }: ServiceDetailContent['journey']) {
@@ -161,7 +161,7 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
       <section className="section section--paper">
         <div className="container split">
           <h2 className="section-heading">よくあるご質問</h2>
-          <Faq items={[...d.faq, COMMON_FAQ[0]]} />
+          <Faq items={[...d.faq, UNDECIDED_FAQ]} />
         </div>
       </section>
 

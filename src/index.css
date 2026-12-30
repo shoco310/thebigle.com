@@ -65,6 +65,8 @@ input, textarea, select { font: inherit; color: inherit; }
 ul, ol { list-style: none; }
 [hidden] { display: none !important; }
 
+/* 最終行に1、2文字だけ残る折り返しを避ける */
+p { text-wrap: pretty; }
 h1, h2, h3 { font-weight: 700; line-height: 1.45; word-break: auto-phrase; }
 .nowrap { display: inline-block; }
 
@@ -366,24 +368,6 @@ main:focus, .form-success:focus { outline: none; }
 
 
 /* 12. 進め方(5段階) */
-.process { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px clamp(16px, 2.4vw, 32px); margin-top: 32px; }
-.process__step { position: relative; }
-.process__num { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--c-ink); color: var(--c-white); font-family: var(--font-brand); font-size: 1.5rem; font-weight: 800; }
-
-.process__step:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: 26px;
-  right: calc(clamp(16px, 2.4vw, 32px) / -2 - 2px);
-  width: 12px;
-  height: 12px;
-  border: solid var(--c-ink);
-  border-width: 3px 3px 0 0;
-  transform: rotate(45deg);
-}
-
-.process__jp { margin-top: 12px; font-size: 1.125rem; }
-.process__detail { margin-top: 6px; font-size: 0.9375rem; }
 
 /* 13. サービス一覧 */
 /* 事業領域ごとの区切り */
@@ -438,7 +422,7 @@ main:focus, .form-success:focus { outline: none; }
 .doc-list--cols li { break-inside: avoid; }
 
 .audience { margin-top: 20px; }
-.audience h3, .engagement__facts dt { font-size: var(--fs-small); color: var(--c-ink); font-weight: 700; }
+.audience h3 { font-size: var(--fs-small); color: var(--c-ink); font-weight: 700; }
 .audience p { margin-top: 4px; }
 
 .support-table { margin-top: 28px; border-top: 2px solid var(--c-ink); }
@@ -455,10 +439,20 @@ main:focus, .form-success:focus { outline: none; }
 .engagement-links a:hover { background: var(--c-soft); color: var(--c-ink); }
 
 .engagements { margin-top: 28px; border-top: 2px solid var(--c-ink); }
-.engagement { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px var(--gap); padding: 24px 0; border-bottom: 1px solid var(--c-border); }
-.engagement:target { background: var(--c-soft); box-shadow: -8px 0 0 var(--c-yellow); padding-left: 16px; }
-.engagement__jp { font-size: var(--fs-h3); }
-.engagement__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.engagement { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px var(--gap); padding: clamp(32px, 4vw, 52px) 0; border-bottom: 1px solid var(--c-border); }
+/* トップなどからリンクで来たときに、該当の支援形態を示す */
+.engagement:target .engagement__jp { text-decoration: underline; text-decoration-color: var(--area); text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.engagement__en, .approach-label { font-family: var(--font-brand); font-size: 1rem; font-weight: 800; }
+.approach-label { margin-bottom: 8px; }
+.engagement__jp { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); font-weight: 900; }
+.engagement__audience { margin-block: 12px 6px; font-weight: 700; }
+.engagement h4 { font-size: var(--fs-small); }
+.engagement__support { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 6px 0 20px; border-top: 1px solid var(--c-border); }
+.engagement__support li { padding: 11px 0; border-bottom: 1px solid var(--c-border); }
+
+.pricing-extra { margin-top: 12px; }
+.cases .more { font-size: 1.125rem; }
+.cases-note { margin-top: 32px; }
 
 /* 16. FAQ */
 .faq__item { padding: 20px 0; border-bottom: 1px solid var(--c-border); }
@@ -613,6 +607,8 @@ main:focus, .form-success:focus { outline: none; }
 .steps li:not(:last-child)::before { content: ''; position: absolute; left: 28px; right: -52px; top: 26px; height: 4px; background: var(--area); }
 .steps__num { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--area); font-family: var(--font-brand); font-size: 1.25rem; font-weight: 800; }
 .steps h3 { margin-top: 16px; font-size: 1.0625rem; line-height: 1.6; }
+.steps--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; }
+.steps p { margin-top: 6px; }
 
 /* 専門サービスの詳細 */
 .phrase { word-break: auto-phrase; }
@@ -782,11 +778,6 @@ main:focus, .form-success:focus { outline: none; }
   .event-hero__image { grid-column: 1; grid-row: auto; }
   .page-hero__image { max-width: min(100%, 560px); margin-inline: auto; }
 
-  .process { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .process__step { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; padding-bottom: 32px; }
-  .process__num { grid-row: 1 / span 2; }
-  .process__jp { margin-top: 4px; }
-  .process__step:not(:last-child)::after { top: auto; bottom: 14px; left: 26px; right: auto; transform: rotate(135deg); }
 }
 
 @media (max-width: 767px) {
@@ -815,6 +806,9 @@ main:focus, .form-success:focus { outline: none; }
   .steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; padding-bottom: 28px; }
   .steps li:not(:last-child)::before { left: 26px; right: auto; top: 28px; bottom: 0; width: 4px; height: auto; }
   .steps h3 { margin-top: 0; }
+  .steps--4 li { align-items: start; }
+  .steps--4 li:not(:last-child)::before { bottom: -28px; }
+  .steps--4 h3 { padding-top: 12px; }
   .area__split .area__head { position: static; }
   .learning article { padding: 28px 0 32px; }
   .learning article + article { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--c-border); }
@@ -836,7 +830,7 @@ main:focus, .form-success:focus { outline: none; }
 }
 
 @media (max-width: 599px) {
-  .home-areas, .footer__areas, .form-row, .engagement__facts, .footer__nav { grid-template-columns: minmax(0, 1fr); }
+  .home-areas, .footer__areas, .form-row, .engagement__support, .footer__nav { grid-template-columns: minmax(0, 1fr); }
   .doc-list--cols { columns: 1; }
   .service-row__facts > div { grid-template-columns: minmax(0, 1fr); }
   .hero__actions, .link-row { flex-direction: column; }

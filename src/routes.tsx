@@ -98,9 +98,9 @@ export const ROUTES: Route[] = [
   serviceRoute('/services/events/', EVENT_SERVICE, <EventsPage />),
   {
     path: '/approach/',
-    title: page('支援形態・進め方'),
+    title: page('支援の進め方'),
     description:
-      '現状分析・戦略設計、アドバイザリー、立ち上げ・体制構築、継続的な伴走支援、個別プロジェクト。課題の成熟度や社内の実行体制に合わせた関わり方と進め方をご紹介します。',
+      '戦略から実行まで、ともに考え、ともに進める。5つの支援形態とその選び方、支援開始後のプロセス、ご相談から支援開始までの流れ、費用の考え方をご紹介します。',
     element: <ApproachPage />,
   },
   serviceRoute('/speaking/', {

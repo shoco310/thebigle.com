@@ -11,7 +11,7 @@ THE BIGLEから支給された11点を使っています。色と縦横比は変
 | `technical-branding` | 03 | トップ、サービス一覧、詳細 |
 | `recruitment-marketing` | 04 | トップ、サービス一覧、詳細 |
 | `community-marketing` | 05 | トップ、サービス一覧、詳細 |
-| `strategy` | 06 | トップ「支援の進め方」01 |
+| `strategy` | 06 | トップ「支援の進め方」01、支援の進め方 |
 | `execution` | 07 | トップ「支援の進め方」02 |
 | `measurement-enablement` | 08 | トップ「支援の進め方」03 |
 | `speaking-training` | 09 | トップ、サービス一覧、講演・研修・ワークショップ |
