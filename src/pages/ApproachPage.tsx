@@ -8,7 +8,7 @@ import { AREAS } from '../content/areas'
 import { contactHref } from '../content/contact'
 import { ILLUST } from '../content/illustrations'
 
-const CTA = '支援の進め方を相談する'
+const CTA = '支援について相談する'
 
 export default function ApproachPage() {
   return (
@@ -157,8 +157,8 @@ export default function ApproachPage() {
       </section>
 
       <CtaBand
-        heading="どの関わり方が合うか、一緒に整理します。"
-        text="現状や目標が整理されていない段階からご相談いただけます。"
+        heading={<>まだ形になっていない課題から、<br />一緒に考えます。</>}
+        text="何から始めるべきか分からない段階でも、お気軽にご相談ください。現在の状況を伺い、適切な支援方法をご提案します。"
         href={contactHref('approach')}
         label={CTA}
       />
