@@ -452,7 +452,7 @@ main:focus, .form-success:focus { outline: none; }
 
 .pricing-extra { margin-top: 12px; }
 .cases .more { font-size: 1.125rem; }
-.cases-note { margin-top: 32px; }
+.service-value.cases-note { margin-top: 32px; }
 
 /* 16. FAQ */
 .faq__item { padding: 20px 0; border-bottom: 1px solid var(--c-border); }
