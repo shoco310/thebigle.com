@@ -1,5 +1,5 @@
 import { areaStyle, AreaTag, Breadcrumbs, RelatedServices, ServiceName } from '../components/Areas'
-import { CtaBand, Faq, PageHero } from '../components/Parts'
+import { CtaBand, Faq, Illustration, PageHero } from '../components/Parts'
 import { RecordLinks, TalkRecords } from '../components/Records'
 import { areaOf, SPEAKING, TRAINING } from '../content/areas'
 import { contactHref } from '../content/contact'
@@ -71,6 +71,7 @@ export default function SpeakingPage() {
                 <p className="talk__lead">{s.lead}</p>
                 <p>{s.text}</p>
                 <a className="btn btn--secondary" href={contactHref(s.category)}>{s.cta}</a>
+                {s.id === 'workshops' && <Illustration image={ILLUST.workshop} className="talk__image" sizes="(max-width: 767px) 90vw, 480px" />}
               </div>
               <div>
                 <h4 className="talk__sub">対応形式</h4>

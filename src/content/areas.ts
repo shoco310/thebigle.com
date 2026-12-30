@@ -55,8 +55,7 @@ export const TRAINING: ServiceLink = {
   catchcopy: '学びを、実際の業務に活かせる形へ。',
   support: ['企業内研修', 'チーム向けワークショップ', '実践型ハンズオン', 'キャリア形成プログラム'],
   issue: '社員が実践できる研修や勉強会を企画したい',
-  // 専用のイラストができるまで、共同作業の絵を使う
-  image: ILLUST.execution,
+  image: ILLUST.workshop,
 }
 
 export const AREAS: Area[] = [

@@ -591,6 +591,7 @@ main:focus, .form-success:focus { outline: none; }
 .talk__title { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); }
 .talk__lead { margin-block: 14px 10px; font-size: var(--fs-lead); font-weight: 700; }
 .talk .btn { margin-top: 24px; }
+.talk__image { width: min(100%, 480px); margin-top: clamp(28px, 3vw, 40px); }
 .talk__sub { font-size: 1rem; }
 .talk__formats { margin-top: 8px; border-top: 1px solid #CFCFCF; }
 .talk__formats li { padding: 14px 0; border-bottom: 1px solid #CFCFCF; font-size: 1.125rem; font-weight: 700; }
