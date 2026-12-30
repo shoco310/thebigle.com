@@ -583,7 +583,7 @@ main:focus, .form-success:focus { outline: none; }
 .event-promo__image { align-self: end; width: 100%; }
 
 .event-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px var(--gap); }
-.event-hero__image { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; border-radius: calc(var(--radius) * 1.4); background: var(--c-white); }
+.event-hero__image { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; }
 .event-hero__en { font-family: var(--font-brand); font-size: 0.9375rem; font-weight: 800; }
 .event-hero__title { margin-top: 6px; font-size: clamp(2.5rem, 1.4rem + 3.2vw, 4rem); font-weight: 900; line-height: 1.25; letter-spacing: -0.02em; }
 .event-hero__message { margin-top: 18px; font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.625rem); font-weight: 700; line-height: 1.6; }
