@@ -1,4 +1,4 @@
-import { CtaBand, EngagementLinks, Faq, PageHero, Reveal } from '../components/Parts'
+import { CtaBand, EngagementLinks, Faq, PageHero } from '../components/Parts'
 import type { Service } from '../content/services'
 import { COMMON_FAQ } from '../content/approach'
 import { contactHref } from '../content/contact'
@@ -6,13 +6,13 @@ import { contactHref } from '../content/contact'
 export default function ServiceDetail({ service: s }: { service: Service }) {
   return (
     <>
-      <PageHero label={s.nameEn} title={s.nameJp} lead={s.statement}>
+      <PageHero label="サービス" title={s.nameJp} lead={s.statement} image={s.image}>
         <a className="btn btn--primary" href={contactHref(s.slug)}>{s.cta}</a>
       </PageHero>
 
       <section className="section section--paper section--tight">
         <div className="container split">
-          <Reveal>
+          <div>
             <h2 className="section-heading section-heading--sm">
               {s.issues.length > 0 ? 'こんな課題に' : '対象となるイベント'}
             </h2>
@@ -22,8 +22,8 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
                 <p>{s.audience}</p>
               </div>
             )}
-          </Reveal>
-          <Reveal>
+          </div>
+          <div>
             {s.issues.length > 0 ? (
               <ul className="issue-list">
                 {s.issues.map((issue) => <li key={issue}>{issue}</li>)}
@@ -31,14 +31,14 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
             ) : (
               <p className="value-text">{s.audience}</p>
             )}
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="section section--tight">
         <div className="container split">
-          <Reveal><h2 className="section-heading section-heading--sm">提供する価値</h2></Reveal>
-          <Reveal><p className="value-text">{s.value}</p></Reveal>
+          <div><h2 className="section-heading section-heading--sm">提供する価値</h2></div>
+          <div><p className="value-text">{s.value}</p></div>
         </div>
       </section>
 
@@ -64,36 +64,36 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
 
       <section className="section section--tight">
         <div className="container pair">
-          <Reveal className="panel">
+          <div className="panel">
             <h2 className="panel__heading">成果物の例</h2>
             <ul className="doc-list">
               {s.deliverables.map((d) => <li key={d}>{d}</li>)}
             </ul>
-          </Reveal>
-          <Reveal className="panel panel--line">
+          </div>
+          <div className="panel panel--line">
             <h2 className="panel__heading">評価指標の例</h2>
             <ul className="chips">
               {s.metrics.map((m) => <li key={m}>{m}</li>)}
             </ul>
             {s.metricsNote && <p className="note">{s.metricsNote}</p>}
-          </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="section section--paper section--tight">
         <div className="container split">
-          <Reveal>
+          <div>
             <h2 className="section-heading section-heading--sm">支援形態</h2>
             <p className="body-text">課題の成熟度や社内の実行体制に応じて、関わり方をお選びいただけます。</p>
-          </Reveal>
-          <Reveal><EngagementLinks /></Reveal>
+          </div>
+          <div><EngagementLinks /></div>
         </div>
       </section>
 
       <section className="section section--tight">
         <div className="container split">
-          <Reveal><h2 className="section-heading section-heading--sm">よくあるご質問</h2></Reveal>
-          <Reveal><Faq items={[...s.faq, ...COMMON_FAQ]} /></Reveal>
+          <div><h2 className="section-heading section-heading--sm">よくあるご質問</h2></div>
+          <div><Faq items={[...s.faq, ...COMMON_FAQ]} /></div>
         </div>
       </section>
 

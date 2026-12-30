@@ -37,9 +37,9 @@ const page = (title: string) => `${title} | ${SITE_NAME}`
 export const ROUTES: Route[] = [
   {
     path: '/',
-    title: 'THE BIGLE Inc. | Developer Relations・技術広報・採用広報の支援',
+    title: 'THE BIGLE Inc. | テクノロジー企業のマーケティング・広報支援',
     description:
-      'THE BIGLEは、テクノロジー企業のDeveloper Relationsとマーケティングコミュニケーションを支援します。技術発信、採用、プロダクト利用、コミュニティをつなぎ、戦略から実行、改善、仕組みづくりまで伴走します。',
+      '技術広報、開発者マーケティング、採用広報、コミュニティ運営。テクノロジー企業の課題に合わせて、戦略づくりから実行・改善まで支援します。',
     element: <Home />,
     jsonLd: { '@context': 'https://schema.org', ...ORGANIZATION },
   },
@@ -76,7 +76,7 @@ export const ROUTES: Route[] = [
     path: '/speaking/',
     title: page('講演・研修・モデレーション'),
     description:
-      'Developer Relations、技術広報、採用広報、コミュニティ運営、AI活用、キャリア形成、地域DXなどをテーマに、目的や対象者に合わせた講演・研修・モデレーションを行います。',
+      '開発者マーケティング、技術広報、採用広報、コミュニティ運営、AI活用、キャリア形成、地域DXなどをテーマに、目的や対象者に合わせた講演・研修・モデレーションを行います。',
     element: <SpeakingPage />,
   },
   {

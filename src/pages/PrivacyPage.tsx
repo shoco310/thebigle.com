@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero
-        label="Privacy Policy"
+        label="個人情報の取り扱い"
         title="プライバシーポリシー"
         lead="THE BIGLE株式会社（以下「当社」）は、個人情報の保護に関する法律その他の関係法令を守り、お預かりした個人情報を次のとおり取り扱います。"
       />

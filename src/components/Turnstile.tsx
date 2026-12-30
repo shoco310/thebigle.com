@@ -51,7 +51,8 @@ export default function Turnstile({ siteKey, onToken, resetKey }: {
         widgetId.current = window.turnstile.render(ref.current, {
           sitekey: siteKey,
           language: 'ja',
-          size: 'flexible',
+          // flexible は最小幅が300pxのため、狭い画面では小型版にする
+          size: ref.current.clientWidth < 300 ? 'compact' : 'flexible',
           callback: (token: string) => onTokenRef.current(token),
           'expired-callback': clear,
           'error-callback': clear,

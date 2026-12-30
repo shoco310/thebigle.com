@@ -246,7 +246,7 @@ export default function Contact() {
                 ? '2〜3営業日以内にご返信いたします。'
                 : 'ボタンを押すとメールアプリが開きます。2〜3営業日以内にご返信いたします。'}
             </p>
-            <button type="submit" className="btn btn--submit" disabled={status === 'sending'}>
+            <button type="submit" className="btn btn--primary btn--submit" disabled={status === 'sending'}>
               {status === 'sending' ? '送信中...' : IS_CONTACT_API_ACTIVE ? '送信する' : 'メールを作成する'}
             </button>
           </div>

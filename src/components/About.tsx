@@ -1,4 +1,3 @@
-import { useScrollReveal } from '../hooks/useScrollReveal'
 import { SOCIALS } from '../content/socials'
 
 type CareerStatus = 'current' | 'past'
@@ -33,7 +32,7 @@ const CAREER: CareerItem[] = [
 ]
 
 const ROLE_TAGS = [
-  'Developer Relations',
+  '開発者マーケティング',
   'Community Manager',
   '技術広報',
   '採用広報',
@@ -42,37 +41,26 @@ const ROLE_TAGS = [
 ]
 
 export default function About() {
-  const photoRef = useScrollReveal<HTMLDivElement>()
-  const contentRef = useScrollReveal<HTMLDivElement>()
-
   return (
     <section className="section section--paper">
       <div className="container">
-        <p className="section-label">Profile</p>
+        <p className="section-label">代表プロフィール</p>
 
         <div className="about-v2__layout">
           {/* Photo column */}
-          <div ref={photoRef} className="reveal">
+          <div>
             <div className="about-v2__photo">
               <img
                 src="/images/hero-profile-waist-up.png"
                 alt="佐藤祥子"
-                onError={(e) => {
-                  const target = e.currentTarget
-                  target.style.display = 'none'
-                  const placeholder = target.nextElementSibling as HTMLElement | null
-                  if (placeholder) placeholder.style.display = 'flex'
-                }}
+                width={1130}
+                height={1390}
               />
-              <div className="about-v2__photo-placeholder" style={{ display: 'none' }}>
-                <span className="about-v2__photo-placeholder-initials">S.S.</span>
-                <span className="about-v2__photo-placeholder-note">Photo</span>
-              </div>
             </div>
           </div>
 
           {/* Content column */}
-          <div ref={contentRef} className="reveal reveal-delay-2">
+          <div>
             <h2 className="about-v2__name">佐藤 祥子</h2>
             <p className="about-v2__role">
               THE BIGLE株式会社 代表取締役 &nbsp;/&nbsp; Developer Relations · Community Manager
@@ -96,23 +84,20 @@ export default function About() {
 
             <p className="about-v2__bio">
               LINE株式会社（現LINEヤフー）で技術広報を担当後、独立。
-              Developer Relations、技術広報、採用広報、コミュニティ運営を中心に、企業と開発者、地域と人材をつなぐ活動を行っています。
+              開発者マーケティング、技術広報、採用広報、コミュニティ運営を中心に、企業と開発者、地域と人材をつなぐ活動を行っています。
             </p>
             <p className="about-v2__bio">
               現在はOutSystems Japan / Korea Community Manager、Women Techmakers Tokyo Organizerとしても活動し、国内外の開発者コミュニティを牽引しています。
             </p>
 
-            <div className="about-v2__divider" aria-hidden="true" />
+            <h3 className="about-v2__career-heading">主な経歴</h3>
 
-            <p className="about-v2__career-heading">Career Highlights</p>
-
-            <ul className="about-v2__career" aria-label="キャリアハイライト">
+            <ul className="about-v2__career" aria-label="主な経歴">
               {CAREER.map((item) => (
                 <li
                   key={item.role}
-                  className={`about-v2__career-item${item.status === 'current' ? ' about-v2__career-item--current' : ''}`}
+                  className="about-v2__career-item"
                 >
-                  <span className="about-v2__career-dot" aria-hidden="true" />
                   <span className="about-v2__career-role">{item.role}</span>
                   <span
                     className={`about-v2__career-status${item.status === 'past' ? ' about-v2__career-status--past' : ''}`}
@@ -123,11 +108,9 @@ export default function About() {
               ))}
             </ul>
 
-            <div className="about-v2__roles-tags" role="list" aria-label="専門領域">
-              {ROLE_TAGS.map((tag) => (
-                <span key={tag} className="about-v2__role-tag" role="listitem">{tag}</span>
-              ))}
-            </div>
+            <ul className="chips about-v2__roles-tags" aria-label="専門領域">
+              {ROLE_TAGS.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
           </div>
         </div>
       </div>

@@ -3,24 +3,16 @@ import { ALL_SERVICES } from '../content/services'
 import { contactHref } from '../content/contact'
 
 const NAV_LINKS = [
-  { href: '/approach/', label: 'Approach' },
-  { href: '/speaking/', label: 'Speaking' },
-  { href: '/about/', label: 'About' },
+  { href: '/approach/', label: '支援の進め方' },
+  { href: '/speaking/', label: '講演・研修' },
+  { href: '/about/', label: '会社について' },
 ]
 
 export default function Navigation({ path }: { path: string }) {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
   const servicesButtonRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -28,7 +20,7 @@ export default function Navigation({ path }: { path: string }) {
     // メニューの背後にある本文へフォーカスが移らないようにする
     const behind = document.querySelectorAll('main, .footer')
     behind.forEach((el) => el.setAttribute('inert', ''))
-    const desktop = window.matchMedia('(min-width: 769px)')
+    const desktop = window.matchMedia('(min-width: 900px)')
     const onChange = () => { if (desktop.matches) setMenuOpen(false) }
     desktop.addEventListener('change', onChange)
     return () => {
@@ -59,7 +51,7 @@ export default function Navigation({ path }: { path: string }) {
 
   return (
     <header>
-      <nav className={`nav${scrolled || menuOpen ? ' scrolled' : ''}`} aria-label="メインナビゲーション">
+      <nav className="nav" aria-label="メインナビゲーション">
         <a href="/" className="nav__logo">
           <span className="nav__logo-mark" aria-hidden="true">TB</span>
           THE BIGLE
@@ -77,7 +69,7 @@ export default function Navigation({ path }: { path: string }) {
               className={`nav__link${inServices ? ' is-current' : ''}`}
               aria-current={current('/services/')}
             >
-              Services
+              サービス
             </a>
             <button
               ref={servicesButtonRef}
@@ -99,7 +91,6 @@ export default function Navigation({ path }: { path: string }) {
                   <li key={s.slug}>
                     <a href={href} className="nav__dropdown-link" aria-current={current(href)}>
                       {s.nameJp}
-                      <span lang="en">{s.nameEn}</span>
                     </a>
                   </li>
                 )
@@ -138,7 +129,7 @@ export default function Navigation({ path }: { path: string }) {
       </nav>
 
       <nav id="nav-mobile" className={`nav__mobile${menuOpen ? ' is-open' : ''}`} aria-label="モバイルメニュー">
-        <a href="/services/" className="nav__mobile-link" aria-current={current('/services/')}>Services</a>
+        <a href="/services/" className="nav__mobile-link" aria-current={current('/services/')}>サービス</a>
         <ul className="nav__mobile-sub">
           {ALL_SERVICES.map((s) => (
             <li key={s.slug}>
@@ -151,7 +142,7 @@ export default function Navigation({ path }: { path: string }) {
             {link.label}
           </a>
         ))}
-        <a href={contactHref()} className="nav__mobile-cta">お問い合わせ</a>
+        <a href={contactHref()} className="btn btn--primary nav__mobile-cta">お問い合わせ</a>
       </nav>
     </header>
   )

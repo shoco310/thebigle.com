@@ -17,21 +17,21 @@ export default function Footer() {
 
           <nav className="footer__nav" aria-label="フッターナビゲーション">
             <div className="footer__nav-col">
-              <p className="footer__nav-heading">Services</p>
+              <p className="footer__nav-heading">サービス</p>
               <a href="/services/" className="footer__nav-link">サービス一覧</a>
               {ALL_SERVICES.map((s) => (
                 <a key={s.slug} href={`/services/${s.slug}/`} className="footer__nav-link">{s.nameJp}</a>
               ))}
             </div>
             <div className="footer__nav-col">
-              <p className="footer__nav-heading">Company</p>
-              <a href="/approach/" className="footer__nav-link">支援形態・進め方</a>
+              <p className="footer__nav-heading">会社情報</p>
+              <a href="/approach/" className="footer__nav-link">支援の進め方</a>
               <a href="/speaking/" className="footer__nav-link">講演・研修</a>
               <a href="/about/" className="footer__nav-link">会社・代表プロフィール</a>
               <a href={contactHref()} className="footer__nav-link">お問い合わせ</a>
             </div>
             <div className="footer__nav-col">
-              <p className="footer__nav-heading">Connect</p>
+              <p className="footer__nav-heading">連絡先・SNS</p>
               <a href={`mailto:${CONTACT_EMAIL}`} className="footer__nav-link">{CONTACT_EMAIL}</a>
               {SOCIALS.map((s) => (
                 <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="footer__nav-link">

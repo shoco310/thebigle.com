@@ -3,7 +3,7 @@ import { PageHero } from '../components/Parts'
 export default function NotFound() {
   return (
     <PageHero
-      label="404 Not Found"
+      label="404"
       title="ページが見つかりません"
       lead="お探しのページは、移動または削除された可能性があります。"
     >

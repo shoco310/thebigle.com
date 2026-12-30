@@ -1,41 +1,51 @@
-import ServiceCards from '../components/ServiceCards'
-import { CtaBand, PageHero, Reveal } from '../components/Parts'
-import { CROSS_FUNCTIONS } from '../content/services'
+import CrossFunctions from '../components/CrossFunctions'
+import { CtaBand, Illustration, PageHero } from '../components/Parts'
+import { CORE_SERVICES } from '../content/services'
 import { contactHref } from '../content/contact'
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        label="Services"
-        title={<>事業や組織の課題に合わせた<br />4つの専門サービス</>}
-        lead="Developer Relationsを軸に、誰に、何を届けたいのかに合わせて支援領域を選べます。複数の領域にまたがるご相談も承ります。"
+        label="サービス"
+        title="目的に合わせて選べる、4つの専門サービス"
+        lead="誰に、何を届けたいのかによって、必要な支援は変わります。目的と成果物を見比べてお選びください。複数の領域にまたがるご相談も承ります。"
       />
 
-      <section className="section section--paper section--tight">
+      <section className="section section--paper">
         <div className="container">
-          <h2 className="section-heading section-heading--sm">目的から選ぶ</h2>
-          <ServiceCards detailed />
+          <h2 className="sr-only">4つのサービス</h2>
+          {CORE_SERVICES.map((s, i) => (
+            <article key={s.slug} className="service-row">
+              <Illustration {...s.image} className="service-row__image" eager={i === 0} />
+              <div>
+                <p className="service-row__name">{s.nameJp}</p>
+                <h3 className="service-row__title">{s.goal}</h3>
+                <p className="service-row__summary">{s.summary}</p>
+                <dl className="service-row__facts">
+                  <div>
+                    <dt>支援すること</dt>
+                    <dd>{s.support.map((item) => item.title).join('、')}</dd>
+                  </div>
+                  <div>
+                    <dt>成果物の例</dt>
+                    <dd>{s.deliverables.join('、')}</dd>
+                  </div>
+                </dl>
+                <a className="btn btn--secondary" href={`/services/${s.slug}/`}>{s.nameJp}を詳しく見る</a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       <section className="section">
-        <div className="container split">
-          <Reveal>
-            <h2 className="section-heading section-heading--sm">4つのサービスを横断する支援</h2>
-          </Reveal>
-          <Reveal>
-            <p className="body-text">
-              イベントやコンテンツは、目的を実現するための手段です。各サービスと組み合わせるほか、単独でのご依頼もご相談いただけます。
-            </p>
-            <ul className="chips">
-              {CROSS_FUNCTIONS.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-            <div className="link-row">
-              <a className="btn btn--secondary" href="/services/events/">イベント企画・運営を見る</a>
-              <a className="btn btn--secondary" href="/speaking/">講演・研修を見る</a>
-            </div>
-          </Reveal>
+        <div className="container">
+          <h2 className="section-heading">施策の実行まで任せられる</h2>
+          <p className="section-intro">
+            イベントやコンテンツは、目的を実現するための手段です。各サービスと組み合わせるほか、単独でのご依頼もご相談いただけます。
+          </p>
+          <CrossFunctions />
         </div>
       </section>
 

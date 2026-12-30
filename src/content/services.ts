@@ -9,6 +9,11 @@ export type Service = {
   slug: ServiceSlug
   nameJp: string
   nameEn: string
+  /** 顧客の言葉で書いた目的 */
+  goal: string
+  /** 目的に添える1文 */
+  goalNote: string
+  image: { src: string; alt: string }
   /** 一覧カード用の短い説明 */
   summary: string
   /** 一覧での「選び方」 */
@@ -32,6 +37,9 @@ export const CORE_SERVICES: Service[] = [
     slug: 'developer-marketing',
     nameJp: '開発者マーケティング',
     nameEn: 'Developer Marketing',
+    goal: '製品を使う開発者を増やしたい',
+    goalNote: '認知から試用・利用までの接点を設計します。',
+    image: { src: '/images/illust/developer.svg', alt: '動画やコード例で製品を試している開発者' },
     summary: '製品を知る、学ぶ、使う。開発者の体験を設計する。',
     purpose: '製品を知り、学び、利用する開発者を増やしたい',
     statement: '開発者が製品を知り、学び、使い続けるための接点をつくる。',
@@ -69,6 +77,9 @@ export const CORE_SERVICES: Service[] = [
     slug: 'technical-branding',
     nameJp: '技術広報・技術ブランディング',
     nameEn: 'Technical Branding',
+    goal: '技術力や開発組織の魅力を伝えたい',
+    goalNote: '技術記事、登壇、発信の戦略と運用を支援します。',
+    image: { src: '/images/illust/branding.svg', alt: '技術者の話が記事になり、読者に届く様子' },
     summary: '開発現場の知見や挑戦を、信頼につながる発信へ。',
     purpose: '開発組織の技術的価値を理解し、信頼してもらいたい',
     statement: '開発現場の価値を、技術者の理解と信頼につなげる。',
@@ -104,6 +115,9 @@ export const CORE_SERVICES: Service[] = [
     slug: 'recruitment-marketing',
     nameJp: '採用広報・採用マーケティング',
     nameEn: 'Recruitment Marketing',
+    goal: 'エンジニア・専門職の採用を強化したい',
+    goalNote: '候補者の企業理解・比較検討を支援します。',
+    image: { src: '/images/illust/recruiting.svg', alt: '職務紹介を前に、候補者と企業の担当者が話し合う様子' },
     summary: '候補者が自分に合う企業や仕事かを判断できる情報を届ける。',
     purpose: '専門職の候補者に、企業や仕事を理解し比較検討してもらいたい',
     statement: '候補者の企業理解を深め、納得して選べる採用コミュニケーションへ。',
@@ -153,6 +167,9 @@ export const CORE_SERVICES: Service[] = [
     slug: 'community-marketing',
     nameJp: 'コミュニティマーケティング',
     nameEn: 'Community Marketing',
+    goal: 'ユーザーの継続利用を促したい',
+    goalNote: '学び、交流、自発的な活動の場をつくります。',
+    image: { src: '/images/illust/community.svg', alt: 'ユーザーがテーブルを囲み、知見を教え合う勉強会' },
     summary: 'ユーザーの学び、交流、製品活用を支える継続的な関係をつくる。',
     purpose: 'ユーザーの参加、学び、関係形成、継続利用を促したい',
     statement: 'ユーザーとの継続的な関係を、学び・活用・次の価値につなげる。',
@@ -198,6 +215,9 @@ export const EVENT_SERVICE: Service = {
   slug: 'events',
   nameJp: 'イベント企画・運営',
   nameEn: 'Event Planning & Management',
+  goal: '目的に合ったイベントを開きたい',
+  goalNote: '企画から当日の運営、振り返りまで支援します。',
+  image: { src: '/images/illust/events.svg', alt: '登壇者の話を参加者が聞いているイベント会場' },
   summary: '参加者が得られる価値と次の行動から、イベントを設計する。',
   purpose: '目的に合ったイベントを企画・運営したい',
   statement: '開催そのものではなく、参加者が得られる価値と次の行動を設計する。',
@@ -229,12 +249,12 @@ export const EVENT_SERVICE: Service = {
 
 export const ALL_SERVICES: Service[] = [...CORE_SERVICES, EVENT_SERVICE]
 
-/** 4サービスを横断する実行機能 */
-export const CROSS_FUNCTIONS = [
-  'イベント企画・運営',
-  'コンテンツ企画・制作ディレクション',
-  'チャネル・広告運用支援',
-  'プロジェクトマネジメント',
-  '分析・改善',
-  'ナレッジ移管',
+/** 4サービスで活用する実行手段 */
+export const CROSS_FUNCTIONS: { name: string; example: string; href?: string }[] = [
+  { name: 'イベント企画・運営', example: '勉強会、ハンズオン、カンファレンスの企画・進行', href: '/services/events/' },
+  { name: 'コンテンツ企画・制作ディレクション', example: '技術記事、インタビュー、製品活用コンテンツ' },
+  { name: 'SNS・広告運用', example: '届けたい相手に合わせた媒体の選定と運用支援' },
+  { name: 'プロジェクトマネジメント', example: '関係者の調整、スケジュールとタスクの管理' },
+  { name: '分析・改善', example: '指標の設計、振り返り、次の施策の優先付け' },
+  { name: 'ナレッジ移管', example: '手順書やテンプレートの整備、担当者への引き継ぎ' },
 ]

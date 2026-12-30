@@ -1,8 +1,8 @@
-import { CtaBand, PageHero, Reveal } from '../components/Parts'
+import { CtaBand, PageHero } from '../components/Parts'
 import { contactHref } from '../content/contact'
 
 const TOPICS = [
-  'Developer Relations',
+  '開発者マーケティング',
   '技術広報',
   '採用広報',
   'コミュニティ運営',
@@ -29,9 +29,10 @@ export default function SpeakingPage() {
   return (
     <>
       <PageHero
-        label="Speaking & Training"
+        label="講演・研修"
         title="講演・研修・モデレーション"
         lead="技術と人をつなぐ実践的な知見を、学びと対話へ。"
+        image={{ src: '/images/illust/speaking.svg', alt: '話者の問いかけに、参加者が手を挙げて応えている研修の様子' }}
       >
         <a className="btn btn--primary" href={contactHref('speaking')}>講演・研修を相談する</a>
       </PageHero>
@@ -52,7 +53,6 @@ export default function SpeakingPage() {
             <ul className="speaking-brand__formats">
               {FORMATS.map((f) => (
                 <li key={f} className="speaking-brand__format">
-                  <span className="speaking-brand__format-dot" aria-hidden="true" />
                   {f}
                 </li>
               ))}
@@ -63,16 +63,16 @@ export default function SpeakingPage() {
 
       <section className="section section--tight">
         <div className="container split">
-          <Reveal>
+          <div>
             <h2 className="section-heading section-heading--sm">ご相談時にお知らせください</h2>
             <p className="body-text">決まっている範囲でかまいません。</p>
             <a className="btn btn--secondary" href="/about/">代表プロフィールを見る</a>
-          </Reveal>
-          <Reveal>
+          </div>
+          <div>
             <ul className="doc-list doc-list--cols">
               {DETAILS.map((d) => <li key={d}>{d}</li>)}
             </ul>
-          </Reveal>
+          </div>
         </div>
       </section>
 
