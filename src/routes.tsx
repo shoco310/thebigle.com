@@ -1,10 +1,11 @@
 import type { ReactElement } from 'react'
-import { ALL_SERVICES } from './content/services'
+import { CORE_SERVICES, EVENT_SERVICE, type ServiceSummary } from './content/services'
 import { CONTACT_EMAIL } from './content/contact'
 import { MESSAGE_EN, MESSAGE_JP } from './content/brand'
 import Home from './pages/Home'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
+import EventsPage from './pages/EventsPage'
 import ApproachPage from './pages/ApproachPage'
 import SpeakingPage from './pages/SpeakingPage'
 import AboutPage from './pages/AboutPage'
@@ -40,6 +41,22 @@ const ORGANIZATION = {
 
 const page = (title: string) => `${title} | ${SITE_NAME}`
 
+const serviceRoute = (s: ServiceSummary, element: ReactElement): Route => ({
+  path: `/services/${s.slug}/`,
+  title: page(s.title),
+  description: s.description,
+  element,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.nameJp,
+    alternateName: s.nameEn,
+    description: s.description,
+    url: `${SITE_URL}/services/${s.slug}/`,
+    provider: ORGANIZATION,
+  },
+})
+
 export const ROUTES: Route[] = [
   {
     path: '/',
@@ -55,21 +72,8 @@ export const ROUTES: Route[] = [
       '開発者マーケティング、技術広報・技術ブランディング、採用広報・採用マーケティング、コミュニティマーケティング。目的に合わせた4つの専門サービスの違いと選び方をご紹介します。',
     element: <ServicesPage />,
   },
-  ...ALL_SERVICES.map((s) => ({
-    path: `/services/${s.slug}/`,
-    title: page(s.title),
-    description: s.description,
-    element: <ServiceDetail service={s} />,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: s.nameJp,
-      alternateName: s.nameEn,
-      description: s.description,
-      url: `${SITE_URL}/services/${s.slug}/`,
-      provider: ORGANIZATION,
-    },
-  })),
+  ...CORE_SERVICES.map((s) => serviceRoute(s, <ServiceDetail service={s} />)),
+  serviceRoute(EVENT_SERVICE, <EventsPage />),
   {
     path: '/approach/',
     title: page('支援形態・進め方'),

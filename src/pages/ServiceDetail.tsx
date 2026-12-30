@@ -14,23 +14,17 @@ export default function ServiceDetail({ service: s }: { service: Service }) {
         <div className="container split">
           <div>
             <h2 className="section-heading section-heading--sm">
-              {s.issues.length > 0 ? 'こんな課題に' : '対象となるイベント'}
+              こんな課題に
             </h2>
-            {s.issues.length > 0 && (
-              <div className="audience">
-                <h3>対象となる方</h3>
-                <p>{s.audience}</p>
-              </div>
-            )}
+            <div className="audience">
+              <h3>対象となる方</h3>
+              <p>{s.audience}</p>
+            </div>
           </div>
           <div>
-            {s.issues.length > 0 ? (
-              <ul className="issue-list">
-                {s.issues.map((issue) => <li key={issue}>{issue}</li>)}
-              </ul>
-            ) : (
-              <p className="value-text">{s.audience}</p>
-            )}
+            <ul className="issue-list">
+              {s.issues.map((issue) => <li key={issue}>{issue}</li>)}
+            </ul>
           </div>
         </div>
       </section>

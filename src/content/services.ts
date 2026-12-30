@@ -7,10 +7,16 @@ export type ServiceSlug =
   | 'community-marketing'
   | 'events'
 
-export type Service = {
+/** メニュー、フッター、ページ情報で使う共通項目 */
+export type ServiceSummary = {
   slug: ServiceSlug
   nameJp: string
   nameEn: string
+  title: string
+  description: string
+}
+
+export type Service = ServiceSummary & {
   /** 顧客の言葉で書いた目的 */
   goal: string
   /** 目的に添える1文 */
@@ -30,8 +36,6 @@ export type Service = {
   metricsNote?: string
   faq: { q: string; a: string }[]
   cta: string
-  title: string
-  description: string
 }
 
 export const CORE_SERVICES: Service[] = [
@@ -213,43 +217,17 @@ export const CORE_SERVICES: Service[] = [
   },
 ]
 
-export const EVENT_SERVICE: Service = {
+/** 4サービスを横断する専門支援。ページの内容は content/events.ts にある */
+export const EVENT_SERVICE: ServiceSummary = {
   slug: 'events',
   nameJp: 'イベント企画・運営',
-  nameEn: 'Event Planning & Management',
-  goal: '目的に合ったイベントを開きたい',
-  goalNote: '企画から当日の運営、振り返りまで支援します。',
-  image: ILLUST.speaking,
-  summary: '参加者が得られる価値と次の行動から、イベントを設計する。',
-  purpose: '目的に合ったイベントを企画・運営したい',
-  statement: '開催そのものではなく、参加者が得られる価値と次の行動を設計する。',
-  value: '目的の整理から企画、進行、運営、振り返りまで支援します。',
-  audience: '技術カンファレンス、ユーザー会、勉強会、ハッカソン、採用イベント、ワークショップ。',
-  issues: [],
-  support: [
-    { title: '目的・ターゲット設定' },
-    { title: 'コンセプトとプログラム' },
-    { title: '登壇者・関係者調整' },
-    { title: '集客計画' },
-    { title: '運営フロー' },
-    { title: '参加者体験' },
-    { title: '終了後の分析・改善' },
-  ],
-  deliverables: ['企画書', 'タスク・進行表', '運営マニュアル', 'アンケート設計', '振り返りレポート'],
-  metrics: ['対象者の参加比率', '参加率', '満足度', '次の行動', '再参加意向'],
-  faq: [
-    {
-      q: '運営だけを依頼できますか？',
-      a: '開催規模、体制、担当範囲、外部パートナーの手配を確認した上でお見積もりします。',
-    },
-  ],
-  cta: 'イベント企画について相談する',
+  nameEn: 'Event Design & Management',
   title: 'イベント企画・運営支援',
   description:
-    '技術カンファレンス、ユーザー会、勉強会、ハッカソン、採用イベントなどを、目的の整理から企画、進行、運営、振り返りまで支援します。',
+    'カンファレンス、ユーザー会、ハッカソンから採用イベントまで。目的の設計からプログラム企画、集客、運営、開催後の改善まで一貫して支援します。',
 }
 
-export const ALL_SERVICES: Service[] = [...CORE_SERVICES, EVENT_SERVICE]
+export const ALL_SERVICES: ServiceSummary[] = [...CORE_SERVICES, EVENT_SERVICE]
 
 /** 4サービスで活用する実行手段 */
 export const CROSS_FUNCTIONS: { name: string; example: string; href?: string }[] = [

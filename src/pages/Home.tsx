@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import EventPromo from '../components/EventPromo'
 import Hero from '../components/Hero'
 import { CtaBand, EngagementLinks, Illustration } from '../components/Parts'
 import { VISION_LEAD } from '../content/brand'
@@ -91,9 +92,12 @@ export default function Home() {
           </ul>
           <div className="link-row">
             <a className="btn btn--primary" href="/services/">目的からサービスを選ぶ</a>
-            <a className="btn btn--secondary" href="/services/events/">イベント企画・運営を見る</a>
           </div>
         </div>
+      </section>
+
+      <section className="section section--paper section--joined">
+        <div className="container"><EventPromo /></div>
       </section>
 
       <section className="section">

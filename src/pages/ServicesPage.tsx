@@ -1,4 +1,5 @@
 import CrossFunctions from '../components/CrossFunctions'
+import EventPromo from '../components/EventPromo'
 import { CtaBand, Illustration, PageHero } from '../components/Parts'
 import { CORE_SERVICES } from '../content/services'
 import { contactHref } from '../content/contact'
@@ -52,6 +53,10 @@ export default function ServicesPage() {
           </p>
           <CrossFunctions />
         </div>
+      </section>
+
+      <section className="section section--paper">
+        <div className="container"><EventPromo /></div>
       </section>
 
       <CtaBand

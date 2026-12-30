@@ -1,4 +1,4 @@
-/** サイトで使うイラスト(全10点)。素材と使用場所の一覧は docs/illustrations.md */
+/** サイトで使うイラスト(全11点)。素材と使用場所の一覧は docs/illustrations.md */
 export type IllustrationData = { src: string; srcSet: string; width: number; height: number; alt: string }
 
 const make = (name: string, alt: string, [small, large]: [number, number], ratio: number): IllustrationData => ({
@@ -21,5 +21,6 @@ export const ILLUST = {
   strategy: square('strategy', '二人がボードに付箋を貼り、目標までの道筋を描いている'),
   execution: square('execution', '三人が色の違うブロックを持ち寄り、一つの橋を組み立てている'),
   measurement: square('measurement-enablement', '成果のグラフを確かめながら、ノートを手渡して引き継ぐ二人'),
+  event: landscape('event-design-management', 'ステージで話す登壇者を、配信卓の進行担当、機材を整えるスタッフ、メモを取り拍手する参加者が囲むイベント会場'),
   speaking: landscape('speaking-training', '話し手がスクリーンの前で問いかけ、参加者が手を挙げたりメモを取ったりしている'),
 }
