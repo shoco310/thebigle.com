@@ -1,18 +1,19 @@
 # イラスト素材一覧
 
-すべてこのサイトのために `scripts/illustrations.mjs` で描いたオリジナルのSVGです。外部の画像や素材集は使っていません。
-輪郭線のない平面的な画風で、色は赤・青・黄・緑・紫・ピンクを中心にそろえています。
-修正するときはスクリプトを直し、`node scripts/illustrations.mjs` で書き出します(SVGを直接編集すると、次の書き出しで消えます)。
+THE BIGLEから支給された10点を使っています。色と縦横比は変えず、背景の透過を保ったままWebPに変換しました。
+画面幅に合わせて読み込めるよう、それぞれ2種類の幅で書き出しています。代替テキストと寸法は `src/content/illustrations.ts` にあります。
 
-| ファイル(`public/images/illust/`) | 内容 | 使用場所 |
+| ファイル(`public/images/illust/`) | 支給ファイル | 使用場所 |
 |---|---|---|
-| `hero.svg` | 発信する人、試す人、登壇する人、教え合う人など8人 | トップ |
-| `vision.svg` | アイデアや技術が実る木を育てる人たち | トップ、会社について |
-| `developer.svg` | デモやコード例で製品を試す開発者 | サービス一覧、開発者マーケティング |
-| `branding.svg` | 技術者の話が記事になり読者に届く | サービス一覧、技術広報 |
-| `recruiting.svg` | 候補者と企業の対話 | サービス一覧、採用広報 |
-| `community.svg` | ユーザー同士の勉強会 | トップ、サービス一覧、コミュニティ |
-| `events.svg` | 登壇者と参加者 | イベント企画・運営 |
-| `speaking.svg` | 話者と聴衆の対話 | トップ、講演・研修 |
-| `value-1.svg`〜`value-3.svg` | 戦略を描く・部門をつなぐ・ガイドを引き継ぐ手元 | トップ |
-| `step-1.svg`〜`step-5.svg` | 現状理解・戦略設計・実行・測定と改善・仕組み化 | 支援の進め方(装飾のため alt は空) |
+| `hero` | アイデアを形にする7人のチーム | トップ(メインビジュアル)、SNS共有画像 |
+| `vision` | 01-vision | トップ「私たちが目指す未来」、会社について |
+| `developer-marketing` | 02 | トップ、サービス一覧、詳細 |
+| `technical-branding` | 03 | トップ、サービス一覧、詳細 |
+| `recruitment-marketing` | 04 | トップ、サービス一覧、詳細 |
+| `community-marketing` | 05 | トップ、サービス一覧、詳細 |
+| `strategy` | 06 | トップ「支援の進め方」01 |
+| `execution` | 07 | トップ「支援の進め方」02 |
+| `measurement-enablement` | 08 | トップ「支援の進め方」03 |
+| `speaking-training` | 09 | トップ、講演・研修、イベント企画・運営 |
+
+書き出し例: `cwebp -q 86 -alpha_q 95 -m 6 -metadata icc -resize 1200 0 01-vision.png -o vision-1200.webp`

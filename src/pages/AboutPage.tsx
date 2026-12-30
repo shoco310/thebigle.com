@@ -1,13 +1,15 @@
 import About from '../components/About'
-import { CtaBand, PageHero } from '../components/Parts'
+import Values from '../components/Values'
+import { CtaBand, MessageEn, PageHero } from '../components/Parts'
 import { contactHref } from '../content/contact'
-import { BUSINESS_COPY, MESSAGE_EN, MESSAGE_JP, VISION_IMAGE, VISION_LEAD } from '../content/brand'
+import { BUSINESS_COPY, MESSAGE_JP, VISION_LEAD } from '../content/brand'
+import { ILLUST } from '../content/illustrations'
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero label="企業理念" title={MESSAGE_JP} image={VISION_IMAGE}>
-        <p className="page-hero__en" lang="en">{MESSAGE_EN}</p>
+      <PageHero label="企業理念" title={MESSAGE_JP} image={ILLUST.vision}>
+        <MessageEn className="page-hero__en" />
         <p className="page-hero__lead">{VISION_LEAD}</p>
         <p className="page-hero__text">
           企業や個人の挑戦を支援するとともに、自らも社会課題の解決に挑戦し、日本から世界へ、持続可能な事業を生み出す企業を目指します。
@@ -28,6 +30,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <Values />
 
       <About />
       <CtaBand

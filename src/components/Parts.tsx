@@ -1,16 +1,24 @@
 import type { ReactNode } from 'react'
+import { MESSAGE_EN } from '../content/brand'
+import type { IllustrationData } from '../content/illustrations'
 import { ENGAGEMENTS, PROCESS } from '../content/approach'
 
-export function Illustration({ src, alt, className, width = 800, height = 600, eager = false }: {
-  src: string
-  alt: string
+export function Illustration({ image, className, sizes = '(max-width: 767px) 90vw, 580px', eager = false, decorative = false }: {
+  image: IllustrationData
   className?: string
-  width?: number
-  height?: number
+  sizes?: string
   /** 最初の画面に入る画像は遅延読み込みしない */
   eager?: boolean
+  /** 隣の文章と同じ内容のときは、読み上げの重複を避ける */
+  decorative?: boolean
 }) {
-  return <img src={src} alt={alt} className={className} width={width} height={height} loading={eager ? undefined : 'lazy'} />
+  const { alt, ...attrs } = image
+  return <img {...attrs} sizes={sizes} alt={decorative ? '' : alt} className={className} loading={eager ? undefined : 'lazy'} />
+}
+
+/** 英語のブランドメッセージ。ピリオドだけイラストと同じ色にする */
+export function MessageEn({ className }: { className: string }) {
+  return <p className={className} lang="en">{MESSAGE_EN.slice(0, -1)}<span className="accent-dot">.</span></p>
 }
 
 /** 下層ページ共通のヒーロー */
@@ -18,7 +26,7 @@ export function PageHero({ label, title, lead, image, children }: {
   label: string
   title: ReactNode
   lead?: ReactNode
-  image?: { src: string; alt: string }
+  image?: IllustrationData
   children?: ReactNode
 }) {
   return (
@@ -30,7 +38,7 @@ export function PageHero({ label, title, lead, image, children }: {
           {lead && <p className="page-hero__lead">{lead}</p>}
           {children}
         </div>
-        {image && <Illustration {...image} className="page-hero__image" eager />}
+        {image && <Illustration image={image} className="page-hero__image" eager />}
       </div>
     </section>
   )
@@ -42,8 +50,8 @@ export function ProcessSteps() {
     <ol className="process">
       {PROCESS.map((step, i) => (
         <li key={step.nameJp} className="process__step">
-          <img className="process__icon" src={`/images/illust/step-${i + 1}.svg`} alt="" width={160} height={160} loading="lazy" />
-          <h3 className="process__jp"><span className="process__num">{i + 1}</span>{step.nameJp}</h3>
+          <span className="process__num" aria-hidden="true">{i + 1}</span>
+          <h3 className="process__jp">{step.nameJp}</h3>
           <p className="process__detail">{step.detail}</p>
         </li>
       ))}

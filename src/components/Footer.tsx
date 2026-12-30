@@ -1,6 +1,7 @@
 import { ALL_SERVICES } from '../content/services'
 import { CONTACT_EMAIL, contactHref } from '../content/contact'
-import { MESSAGE_EN, MESSAGE_JP } from '../content/brand'
+import { MESSAGE_JP } from '../content/brand'
+import { MessageEn } from './Parts'
 import { SOCIALS } from '../content/socials'
 
 export default function Footer() {
@@ -13,7 +14,7 @@ export default function Footer() {
             <p className="footer__tagline">
               {MESSAGE_JP}
             </p>
-            <p className="footer__en" lang="en">{MESSAGE_EN}</p>
+            <MessageEn className="footer__en" />
           </div>
 
           <nav className="footer__nav" aria-label="フッターナビゲーション">

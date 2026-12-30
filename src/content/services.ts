@@ -1,3 +1,5 @@
+import { ILLUST, type IllustrationData } from './illustrations'
+
 export type ServiceSlug =
   | 'developer-marketing'
   | 'technical-branding'
@@ -13,7 +15,7 @@ export type Service = {
   goal: string
   /** 目的に添える1文 */
   goalNote: string
-  image: { src: string; alt: string }
+  image: IllustrationData
   /** 一覧カード用の短い説明 */
   summary: string
   /** 一覧での「選び方」 */
@@ -39,7 +41,7 @@ export const CORE_SERVICES: Service[] = [
     nameEn: 'Developer Marketing',
     goal: '製品を使う開発者を増やしたい',
     goalNote: '認知から試用・利用までの接点を設計します。',
-    image: { src: '/images/illust/developer.svg', alt: '動画やコード例で製品を試している開発者' },
+    image: ILLUST.developerMarketing,
     summary: '製品を知る、学ぶ、使う。開発者の体験を設計する。',
     purpose: '製品を知り、学び、利用する開発者を増やしたい',
     statement: '開発者が製品を知り、学び、使い続けるための接点をつくる。',
@@ -79,7 +81,7 @@ export const CORE_SERVICES: Service[] = [
     nameEn: 'Technical Branding',
     goal: '技術力や開発組織の魅力を伝えたい',
     goalNote: '技術記事、登壇、発信の戦略と運用を支援します。',
-    image: { src: '/images/illust/branding.svg', alt: '技術者の話が記事になり、読者に届く様子' },
+    image: ILLUST.technicalBranding,
     summary: '開発現場の知見や挑戦を、信頼につながる発信へ。',
     purpose: '開発組織の技術的価値を理解し、信頼してもらいたい',
     statement: '開発現場の価値を、技術者の理解と信頼につなげる。',
@@ -117,7 +119,7 @@ export const CORE_SERVICES: Service[] = [
     nameEn: 'Recruitment Marketing',
     goal: 'エンジニア・専門職の採用を強化したい',
     goalNote: '候補者の企業理解・比較検討を支援します。',
-    image: { src: '/images/illust/recruiting.svg', alt: '職務紹介を前に、候補者と企業の担当者が話し合う様子' },
+    image: ILLUST.recruitmentMarketing,
     summary: '候補者が自分に合う企業や仕事かを判断できる情報を届ける。',
     purpose: '専門職の候補者に、企業や仕事を理解し比較検討してもらいたい',
     statement: '候補者の企業理解を深め、納得して選べる採用コミュニケーションへ。',
@@ -169,7 +171,7 @@ export const CORE_SERVICES: Service[] = [
     nameEn: 'Community Marketing',
     goal: 'ユーザーの継続利用を促したい',
     goalNote: '学び、交流、自発的な活動の場をつくります。',
-    image: { src: '/images/illust/community.svg', alt: 'ユーザーがテーブルを囲み、知見を教え合う勉強会' },
+    image: ILLUST.communityMarketing,
     summary: 'ユーザーの学び、交流、製品活用を支える継続的な関係をつくる。',
     purpose: 'ユーザーの参加、学び、関係形成、継続利用を促したい',
     statement: 'ユーザーとの継続的な関係を、学び・活用・次の価値につなげる。',
@@ -217,7 +219,7 @@ export const EVENT_SERVICE: Service = {
   nameEn: 'Event Planning & Management',
   goal: '目的に合ったイベントを開きたい',
   goalNote: '企画から当日の運営、振り返りまで支援します。',
-  image: { src: '/images/illust/events.svg', alt: '登壇者の話を参加者が聞いているイベント会場' },
+  image: ILLUST.speaking,
   summary: '参加者が得られる価値と次の行動から、イベントを設計する。',
   purpose: '目的に合ったイベントを企画・運営したい',
   statement: '開催そのものではなく、参加者が得られる価値と次の行動を設計する。',

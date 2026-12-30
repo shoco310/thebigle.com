@@ -53,7 +53,6 @@ export default function Navigation({ path }: { path: string }) {
     <header>
       <nav className="nav" aria-label="メインナビゲーション">
         <a href="/" className="nav__logo">
-          <span className="nav__logo-mark" aria-hidden="true">TB</span>
           THE BIGLE
         </a>
 

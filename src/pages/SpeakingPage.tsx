@@ -1,3 +1,4 @@
+import { ILLUST } from '../content/illustrations'
 import { CtaBand, PageHero } from '../components/Parts'
 import { contactHref } from '../content/contact'
 
@@ -32,7 +33,7 @@ export default function SpeakingPage() {
         label="講演・研修"
         title="講演・研修・モデレーション"
         lead="技術と人をつなぐ実践的な知見を、学びと対話へ。"
-        image={{ src: '/images/illust/speaking.svg', alt: '話者の問いかけに、参加者が手を挙げて応えている研修の様子' }}
+        image={ILLUST.speaking}
       >
         <a className="btn btn--primary" href={contactHref('speaking')}>講演・研修を相談する</a>
       </PageHero>

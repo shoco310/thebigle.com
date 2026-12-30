@@ -18,7 +18,7 @@ export default function ServicesPage() {
           <p className="section-intro section-intro--rows">目的に近いものをお選びください。複数のサービスを組み合わせることもできます。</p>
           {CORE_SERVICES.map((s, i) => (
             <article key={s.slug} className="service-row">
-              <Illustration {...s.image} className="service-row__image" eager={i === 0} />
+              <Illustration image={s.image} className="service-row__image" eager={i === 0} />
               <div>
                 <p className="service-row__name">{s.nameJp}</p>
                 <h3 className="service-row__title">{s.goal}</h3>

@@ -1,6 +1,7 @@
 import { contactHref } from '../content/contact'
-import { BUSINESS_COPY, MESSAGE_EN } from '../content/brand'
-import { Illustration } from './Parts'
+import { BUSINESS_COPY } from '../content/brand'
+import { ILLUST } from '../content/illustrations'
+import { Illustration, MessageEn } from './Parts'
 
 export default function Hero() {
   return (
@@ -9,7 +10,7 @@ export default function Hero() {
         <div className="hero__copy">
           {/* 文言は content/brand.ts の MESSAGE_JP と同じ。改行位置を整えるため分けて書く */}
           <h1 className="hero__title"><span className="nowrap">可能性を、</span><span className="nowrap">社会の力に。</span></h1>
-          <p className="hero__en" lang="en">{MESSAGE_EN}</p>
+          <MessageEn className="hero__en" />
           <p className="hero__business">{BUSINESS_COPY}</p>
           <p className="hero__lead">
             THE BIGLEは、テクノロジー企業の技術広報、採用広報、開発者向けマーケティング、コミュニティづくりを支援します。企業が持つ技術や人材の魅力を必要とする人へ届け、戦略の設計から実行・改善まで伴走します。
@@ -20,14 +21,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <Illustration
-        src="/images/illust/hero.svg"
-        alt="メガホンで発信する人、製品を試す人、登壇する人、教え合う人など、さまざまな役割の8人"
-        className="hero__image"
-        width={1450}
-        height={640}
-        eager
-      />
+      <Illustration image={ILLUST.hero} className="hero__image" sizes="(max-width: 1440px) 100vw, 1400px" eager />
     </section>
   )
 }

@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import Hero from '../components/Hero'
 import { CtaBand, EngagementLinks, Illustration } from '../components/Parts'
-import { VISION_IMAGE, VISION_LEAD } from '../content/brand'
+import { VISION_LEAD } from '../content/brand'
+import { ILLUST } from '../content/illustrations'
 import { CORE_SERVICES, CROSS_FUNCTIONS } from '../content/services'
 import { contactHref } from '../content/contact'
 
@@ -18,22 +19,19 @@ const VALUES = [
   {
     title: '目的と対象者を整理し、戦略を設計する',
     text: '誰に、何を、なぜ届けるのかを最初に決めます。今ある施策も見直し、優先順位をつけます。',
-    image: '/images/illust/value-1.svg',
-    alt: '道筋を描いたボードに、付箋を置く手',
+    image: ILLUST.strategy,
     accent: 'var(--c-sky)',
   },
   {
     title: '技術・事業・人事をつなぎ、実行を進める',
     text: '部門ごとの事情や言葉の違いを整理しながら、企画、制作、当日の運営まで関係者と一緒に進めます。',
-    image: '/images/illust/value-2.svg',
-    alt: '二人の手が、技術と人を表すパズルのピースを合わせている',
+    image: ILLUST.execution,
     accent: 'var(--c-coral)',
   },
   {
     title: '効果を確かめ、社内で続けられる形にする',
     text: '目的に合った指標を決めて振り返ります。手順や判断の理由も残し、社内の担当者へ引き継ぎます。',
-    image: '/images/illust/value-3.svg',
-    alt: '運用ガイドを手渡す二人の手',
+    image: ILLUST.measurement,
     accent: 'var(--c-violet)',
   },
 ]
@@ -54,7 +52,7 @@ export default function Home() {
             </p>
             <a className="btn btn--secondary" href="/about/">THE BIGLEについて</a>
           </div>
-          <Illustration {...VISION_IMAGE} className="rounded" />
+          <Illustration image={ILLUST.vision} className="vision-image" />
         </div>
       </section>
 
@@ -82,7 +80,7 @@ export default function Home() {
                     </strong>
                     <span>{s.summary}</span>
                   </span>
-                  <img src={s.image.src} alt="" width={800} height={600} loading="lazy" />
+                  <Illustration image={s.image} sizes="(max-width: 599px) 45vw, 280px" decorative />
                 </a>
               </li>
             ))}
@@ -114,7 +112,7 @@ export default function Home() {
                 <h3 className="value__title">{v.title}</h3>
                 <p className="value__text">{v.text}</p>
               </div>
-              <Illustration src={v.image} alt={v.alt} className="value__image" width={480} height={480} />
+              <Illustration image={v.image} className="value__image" />
             </article>
           ))}
           <div className="split engagement-block">
@@ -139,7 +137,7 @@ export default function Home() {
               </p>
               <a className="btn btn--primary" href="/speaking/">講演・研修について見る</a>
             </div>
-            <Illustration src="/images/illust/speaking.svg" alt="話者の問いかけに、参加者が手を挙げて応えている研修の様子" className="entry__image" />
+            <Illustration image={ILLUST.speaking} className="entry__image" />
           </article>
         </div>
       </section>
