@@ -83,11 +83,13 @@ export default function About() {
             </div>
 
             <p className="about-v2__bio">
-              LINE株式会社（現LINEヤフー）で技術広報を担当後、独立。
-              開発者マーケティング、技術広報、採用広報、コミュニティ運営を中心に、企業と開発者、地域と人材をつなぐ活動を行っています。
+              フロントエンドエンジニアとしてキャリアをスタート。その後、LINE（現LINEヤフー）にてDeveloper Relationsに従事し、技術広報、開発者コミュニティの運営、技術イベントの企画・推進などを経験しました。
             </p>
             <p className="about-v2__bio">
-              現在はOutSystems Japan / Korea Community Manager、Women Techmakers Tokyo Organizerとしても活動し、国内外の開発者コミュニティを牽引しています。
+              エンジニアとしての開発現場での経験と、技術・マーケティング・コミュニティを横断する知見を活かし、2024年3月にTHE BIGLE株式会社を設立。テクノロジーと人をつなぎ、企業の事業成長と組織の成長を支援しています。
+            </p>
+            <p className="about-v2__bio">
+              開発者マーケティング、技術広報、採用広報、コミュニティ運営を中心に、企業と開発者、地域と人材をつなぐ活動を行っています。OutSystems Japan / Korea Community Manager、Women Techmakers Tokyo Organizerとしても活動し、国内外の開発者コミュニティを牽引しています。
             </p>
 
             <h3 className="about-v2__career-heading">主な経歴</h3>
