@@ -58,6 +58,9 @@ export default function Navigation({ path }: { path: string }) {
         </a>
 
         <ul className="nav__links">
+          <li>
+            <a href="/" className={`nav__link${path === '/' ? ' is-current' : ''}`} aria-current={current('/')}>ホーム</a>
+          </li>
           <li
             className="nav__item"
             onPointerEnter={(e) => { if (e.pointerType === 'mouse') setServicesOpen(true) }}
@@ -129,6 +132,7 @@ export default function Navigation({ path }: { path: string }) {
       </nav>
 
       <nav id="nav-mobile" className={`nav__mobile${menuOpen ? ' is-open' : ''}`} aria-label="モバイルメニュー">
+        <a href="/" className="nav__mobile-link" aria-current={current('/')}>ホーム</a>
         <a href="/services/" className="nav__mobile-link" aria-current={current('/services/')}>サービス</a>
         <ul className="nav__mobile-sub">
           {ALL_SERVICES.map((s) => (

@@ -4,8 +4,8 @@ import { Illustration } from './Parts'
 export default function Hero() {
   return (
     <section className="hero">
-      <div className="container hero__inner">
-        <div>
+      <div className="container">
+        <div className="hero__copy">
           <p className="hero__eyebrow">テクノロジー企業のマーケティング・広報支援</p>
           <h1 className="hero__title">
             技術と人をつなぎ、<br />
@@ -16,18 +16,18 @@ export default function Hero() {
           </p>
           <div className="hero__actions">
             <a className="btn btn--primary" href={contactHref()}>支援について相談する</a>
-            <a className="btn btn--secondary" href="#goals">目的からサービスを探す</a>
+            <a className="btn btn--secondary" href="/services/">サービスを見る</a>
           </div>
         </div>
-        <Illustration
-          src="/images/illust/hero.svg"
-          alt="技術者、事業担当、広報担当がテーブルを囲み、製品と記事のつながりを話し合っている"
-          className="hero__image"
-          width={960}
-          height={760}
-          eager
-        />
       </div>
+      <Illustration
+        src="/images/illust/hero.svg"
+        alt="メガホンで発信する人、製品を試す人、登壇する人、教え合う人など、さまざまな役割の8人"
+        className="hero__image"
+        width={1400}
+        height={640}
+        eager
+      />
     </section>
   )
 }

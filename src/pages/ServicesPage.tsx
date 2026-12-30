@@ -14,7 +14,8 @@ export default function ServicesPage() {
 
       <section className="section section--paper">
         <div className="container">
-          <h2 className="sr-only">4つのサービス</h2>
+          <h2 className="section-heading">どんな課題を解決したいですか？</h2>
+          <p className="section-intro section-intro--rows">目的に近いものをお選びください。複数のサービスを組み合わせることもできます。</p>
           {CORE_SERVICES.map((s, i) => (
             <article key={s.slug} className="service-row">
               <Illustration {...s.image} className="service-row__image" eager={i === 0} />
@@ -36,6 +37,10 @@ export default function ServicesPage() {
               </div>
             </article>
           ))}
+          <div className="undecided">
+            <p><strong>まだ課題が整理できていない場合も、ご相談いただけます。</strong><br />現状を伺い、どこから始めるかを一緒に整理します。</p>
+            <a className="more" href={contactHref()}>課題の整理から相談する</a>
+          </div>
         </div>
       </section>
 
