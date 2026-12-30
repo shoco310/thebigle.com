@@ -1,5 +1,6 @@
 import { ALL_SERVICES } from '../content/services'
 import { CONTACT_EMAIL, contactHref } from '../content/contact'
+import { MESSAGE_EN, MESSAGE_JP } from '../content/brand'
 import { SOCIALS } from '../content/socials'
 
 export default function Footer() {
@@ -10,9 +11,9 @@ export default function Footer() {
           <div className="footer__brand">
             <p className="footer__logo">THE BIGLE</p>
             <p className="footer__tagline">
-              技術と人をつなぎ、<br />
-              事業と組織の成長を支える。
+              {MESSAGE_JP}
             </p>
+            <p className="footer__en" lang="en">{MESSAGE_EN}</p>
           </div>
 
           <nav className="footer__nav" aria-label="フッターナビゲーション">
@@ -27,7 +28,7 @@ export default function Footer() {
               <p className="footer__nav-heading">会社情報</p>
               <a href="/approach/" className="footer__nav-link">支援の進め方</a>
               <a href="/speaking/" className="footer__nav-link">講演・研修</a>
-              <a href="/about/" className="footer__nav-link">会社・代表プロフィール</a>
+              <a href="/about/" className="footer__nav-link">企業理念・代表プロフィール</a>
               <a href={contactHref()} className="footer__nav-link">お問い合わせ</a>
             </div>
             <div className="footer__nav-col">

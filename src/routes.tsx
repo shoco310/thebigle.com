@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { ALL_SERVICES } from './content/services'
 import { CONTACT_EMAIL } from './content/contact'
+import { MESSAGE_EN, MESSAGE_JP } from './content/brand'
 import Home from './pages/Home'
 import ServicesPage from './pages/ServicesPage'
 import ServiceDetail from './pages/ServiceDetail'
@@ -24,12 +25,17 @@ export type Route = {
   jsonLd?: object
 }
 
+const COMPANY_DESCRIPTION =
+  'THE BIGLEは、技術広報・採用広報・開発者マーケティング・コミュニティマーケティングを通じて、技術と人をつなぎ、事業と組織の成長を支援します。'
+
 const ORGANIZATION = {
   '@type': 'Organization',
   name: 'THE BIGLE株式会社',
   alternateName: SITE_NAME,
   url: `${SITE_URL}/`,
   email: CONTACT_EMAIL,
+  slogan: MESSAGE_JP,
+  description: COMPANY_DESCRIPTION,
 }
 
 const page = (title: string) => `${title} | ${SITE_NAME}`
@@ -37,9 +43,8 @@ const page = (title: string) => `${title} | ${SITE_NAME}`
 export const ROUTES: Route[] = [
   {
     path: '/',
-    title: 'THE BIGLE Inc. | テクノロジー企業のマーケティング・広報支援',
-    description:
-      '技術広報、開発者マーケティング、採用広報、コミュニティ運営。テクノロジー企業の課題に合わせて、戦略づくりから実行・改善まで支援します。',
+    title: `THE BIGLE株式会社｜${MESSAGE_JP}`,
+    description: COMPANY_DESCRIPTION,
     element: <Home />,
     jsonLd: { '@context': 'https://schema.org', ...ORGANIZATION },
   },
@@ -81,9 +86,9 @@ export const ROUTES: Route[] = [
   },
   {
     path: '/about/',
-    title: page('会社・代表プロフィール'),
+    title: '企業理念・代表プロフィール｜THE BIGLE株式会社',
     description:
-      'THE BIGLE株式会社は、技術と人の関係づくりを通じて、企業の事業と組織の成長を支えることを目指しています。会社の考え方と代表 佐藤祥子のプロフィールをご紹介します。',
+      `${MESSAGE_JP}（${MESSAGE_EN}）THE BIGLE株式会社が目指す未来と現在の事業、代表 佐藤祥子のプロフィールをご紹介します。`,
     element: <AboutPage />,
   },
   {

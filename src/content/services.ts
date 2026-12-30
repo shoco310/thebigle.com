@@ -253,7 +253,7 @@ export const ALL_SERVICES: Service[] = [...CORE_SERVICES, EVENT_SERVICE]
 export const CROSS_FUNCTIONS: { name: string; example: string; href?: string }[] = [
   { name: 'イベント企画・運営', example: '勉強会、ハンズオン、カンファレンスの企画・進行', href: '/services/events/' },
   { name: 'コンテンツ企画・制作ディレクション', example: '技術記事、インタビュー、製品活用コンテンツ' },
-  { name: 'SNS・広告運用', example: '届けたい相手に合わせた媒体の選定と運用支援' },
+  { name: 'チャネル・広告運用', example: '届けたい相手に合わせた媒体の選定と運用支援' },
   { name: 'プロジェクトマネジメント', example: '関係者の調整、スケジュールとタスクの管理' },
   { name: '分析・改善', example: '指標の設計、振り返り、次の施策の優先付け' },
   { name: 'ナレッジ移管', example: '手順書やテンプレートの整備、担当者への引き継ぎ' },

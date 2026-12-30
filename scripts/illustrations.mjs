@@ -204,7 +204,7 @@ const svg = (w, h, bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox
 const scenes = {}
 
 // ---- トップ:さまざまな役割の人が、伝える・試す・つながる -------------
-scenes.hero = () => svg(1400, 640, null, [
+scenes.hero = () => svg(1450, 640, null, g(24, 0, [
   // 奥:発信の場になる画面・記事・グラフ
   win(214, 44, 250, 176, C.sky, code(76, 104, 1.1, C.coral) + text(126, 72, 96) + text(126, 94, 70, C.mint) + text(126, 116, 88) + text(126, 138, 50, C.yellow)),
   bars(980, 330, [[90, C.mint], [150, C.yellow], [200, C.sky], [270, C.violet]], 40, 10),
@@ -240,6 +240,24 @@ scenes.hero = () => svg(1400, 640, null, [
     la: { e: [-94, 60], w: [-88, -18], hand: 'open' }, ra: { e: [88, 146], w: [54, 206], hand: 'fist' } })),
   bubble(890, 20, 116, 78, C.green, question(58, 38, C.white), -1),
   star(560, 90, 24, C.yellow), star(700, 52, 16, C.pink), star(1160, 210, 20, C.coral),
+].join('')))
+
+// ---- 企業理念:アイデアや技術が実る木を、みんなで育てる ----------------
+scenes.vision = () => svg(800, 600, '#D8F1FB', [
+  c(640, 120, 62, C.yellow),
+  el(400, 610, 560, 92, '#A5E0C9'),
+  ln('M400 540C392 440 410 380 400 250M400 430C350 400 320 370 300 320M402 390C450 370 480 340 500 300', C.brown, 24),
+  c(300, 230, 88, C.green), c(400, 160, 112, '#13A57E'), c(506, 226, 92, C.green), c(400, 268, 80, '#13A57E'),
+  c(296, 226, 40, C.coral), code(296, 226, 0.72), c(396, 126, 44, C.white), heart(396, 126, 0.85, C.coral),
+  c(508, 222, 42, C.violet), bubble(484, 202, 48, 32, C.white), c(404, 262, 38, C.yellow), tick(403, 262, C.ink, 1),
+  g(136, 200, person({ skin: 'c', hair: 'bun', look: 1, top: C.yellow, bottom: C.navy, shoe: C.coral, hem: 200, style: 'overall',
+    ll: { k: [-30, 280], a: [-34, 350] }, rl: { k: [30, 280], a: [36, 350] },
+    la: { e: [-84, 140], w: [16, 172], hand: 'fist' }, ra: { e: [98, 116], w: [142, 158], hand: 'fist',
+      prop: ln('M112 170a34 30 0 0 1 62 0', C.coral, 9) + r(106, 170, 74, 64, C.coral, 10) + ln('M178 214L222 176', C.coral, 13) + ln('M214 164L236 188', C.coral, 9) + [[240, 202], [250, 226], [236, 238], [256, 254], [240, 270]].map(([x, y]) => el(x, y, 4, 8, C.sky)).join('') } })),
+  g(664, 210, person({ skin: 'a', hair: 'short', hairColor: HAIR.brown, look: -1, top: C.pink, bottom: C.coral, shoe: C.navy, hem: 200, style: 'shirt',
+    ll: { k: [-30, 272], a: [-36, 342] }, rl: { k: [30, 272], a: [34, 342] },
+    la: { e: [-92, 60], w: [-116, -6], hand: 'open' }, ra: { e: [84, 146], w: [18, 170], hand: 'fist', prop: p('M-34 160H56L46 214H-24Z', C.orange) + c(-6, 158, 17, C.yellow) + c(26, 156, 17, C.sky) } })),
+  g(560, 548, p('M0 0C-6 -22 -26 -24 -32 -40C-10 -42 2 -26 0 0ZM0 0C2 -26 18 -30 30 -48C36 -26 22 -10 0 0Z', C.green)),
 ].join(''))
 
 // ---- サービス ---------------------------------------------------------
@@ -341,21 +359,21 @@ const bigArm = (from, to, sleeveColor, skin, type, o = {}) => {
   const cut = [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k]
   return limb([[...from, 34], [...to, 23]], skin) + limb([[...from, 58], [...cut, 47]], sleeveColor) + handAt(from, to, type, skin, { s: 2.5, ...o })
 }
-const round = (body) => svg(480, 480, null, `<clipPath id="r"><circle cx="240" cy="240" r="240"/></clipPath><g clip-path="url(#r)">${r(0, 0, 480, 480, C.paper)}${body}</g>`)
+const round = (bg, body) => svg(480, 480, null, `<clipPath id="r"><circle cx="240" cy="240" r="240"/></clipPath><g clip-path="url(#r)">${r(0, 0, 480, 480, bg)}${body}</g>`)
 
-scenes['value-1'] = () => round([ // 戦略:道筋に付箋を置く
+scenes['value-1'] = () => round('#D8F1FB', [ // 戦略:道筋に付箋を置く
   g(240, 200, r(-168, -110, 336, 240, C.white, 16) + ln('M-128 84C-90 10 -40 110 0 30S80 -20 120 -62', C.mint, 14) + c(-128, 84, 17, C.green) + c(-22, 62, 15, C.sky) + r(-140, -84, 74, 66, C.yellow, 5) + text(-128, -66, 50, C.white, 8) + text(-128, -48, 32, C.white, 8) + r(28, 58, 74, 54, C.pink, 5) + text(40, 74, 48, C.white, 8), { rot: -4 }),
   r(286, 66, 88, 80, C.coral, 6), tick(330, 104, C.white, 1.4),
   bigArm([452, 440], [372, 214], C.sky, SKIN.b, 'point', { rot: -8, thumb: -1 }),
 ].join(''))
-scenes['value-2'] = () => round([ // 実行:部門をつなぐ
+scenes['value-2'] = () => round('#FFDFD5', [ // 実行:部門をつなぐ
   bigArm([-10, 420], [128, 296], C.yellow, SKIN.c, 'fist'), bigArm([490, 420], [352, 296], C.green, SKIN.a, 'fist', { thumb: -1 }),
   g(240, 200, p('M-112 -70H-8V-24A24 24 0 1 1 -8 24V70H-112Q-120 70 -120 62V-62Q-120 -70 -112 -70Z', C.coral) + code(-66, 0, 1)),
   g(252, 200, p('M112 -70H-6V-24A24 24 0 1 1 -6 24V70H112Q120 70 120 62V-62Q120 -70 112 -70Z', C.sky) + heart(70, 0, 0.95, C.white)),
   g(150, 262, limb([[-6, 16, 13], [18, -8, 11]], SKIN.c)), g(330, 262, limb([[6, 16, 13], [-18, -8, 11]], SKIN.a)),
   spark(240, 104, C.yellow, 1.3),
 ].join(''))
-scenes['value-3'] = () => round([ // 引き継ぎ:ガイドを手渡す
+scenes['value-3'] = () => round('#E9DBF8', [ // 引き継ぎ:ガイドを手渡す
   bigArm([-20, 300], [132, 262], C.violet, SKIN.a, 'fist', { thumb: -1 }), bigArm([500, 200], [350, 236], C.coral, SKIN.b, 'fist', { thumb: -1 }),
   g(240, 236, r(-78, -104, 156, 208, C.green, 12) + r(-78, -104, 26, 208, dark(C.green), 10) + r(-34, -72, 92, 58, C.white, 6) + text(-20, -56, 62, C.gray, 8) + text(-20, -38, 40, C.gray, 8) + tick(12, 40, C.yellow, 2), { rot: -7 }),
   g(160, 262, limb([[-10, 0, 14], [20, -12, 12]], SKIN.a)), g(322, 226, limb([[10, 2, 14], [-20, 10, 12]], SKIN.b)),
